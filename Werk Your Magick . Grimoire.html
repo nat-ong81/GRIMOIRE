@@ -1,0 +1,1120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+<title>Werk Your Magick · Grimoire</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Crimson+Pro:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<style>
+/* Layout: slim hairline header with a moon reminder strip; each view is one centred column; entries open into a full-width writing page. */
+/* Same single deliberate look as the Tarot Journal: stone-grey ground, navy ombré night, navy and dark-gold type. */
+:root{
+  --bg:#d2cfc8; --paper:#dcd9d3; --ink:#1d2440; --navy:#1a2038; --slate:#3d4563; --muted:#565c74;
+  --line:rgba(29,36,64,.3); --dot:rgba(29,36,64,.14);
+  --gold:#8e6f33; --gold-lt:#c7a767; --lav:#8687d6; --lit:#f3f1ec; --night:#1d2440; --warn:#8b3f45; --shade:rgba(20,24,44,.45);
+  --ombre:linear-gradient(180deg,var(--navy) 0%,#262d4b 45%,var(--slate) 100%);
+  --display:"Canela","Canela Deck","Canela Text","Cormorant Garamond",Georgia,serif;
+  --body:"Minion Pro","Minion","Minion 3","Crimson Pro",Georgia,serif;
+  --hair:.5px; --col:1080px; color-scheme:light;
+}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.55 var(--body);-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--display);font-weight:400;margin:0;text-wrap:balance;letter-spacing:.005em;color:var(--ink)}
+p{margin:0}
+.lab{display:block;font:500 11px/1.3 var(--body);letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.muted{color:var(--muted)}
+.wrap{max-width:var(--col);margin:0 auto;padding-inline:clamp(16px,4vw,40px);padding-block:36px 96px}
+
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:var(--ombre)}
+header.top::after{content:"";position:absolute;left:0;right:0;top:100%;height:70px;background:linear-gradient(180deg,var(--slate),rgba(61,69,99,0));opacity:.55;pointer-events:none}
+header.top .in{max-width:var(--col);margin:0 auto;padding:16px clamp(16px,4vw,40px);display:flex;align-items:baseline;gap:10px 28px;flex-wrap:wrap}
+.brand{font:400 24px/1 var(--display);letter-spacing:.04em;cursor:pointer;color:var(--gold-lt)}
+.brand span{color:var(--lit);opacity:.6}
+nav{display:flex;gap:4px 20px;flex-wrap:wrap;margin-left:auto}
+nav button{all:unset;cursor:pointer;font:500 11px/1 var(--body);letter-spacing:.18em;text-transform:uppercase;color:rgba(243,241,236,.66);padding:6px 0;border-bottom:var(--hair) solid transparent}
+nav button:hover{color:var(--lit)}
+nav button[aria-current="true"]{color:var(--gold-lt);border-bottom-color:var(--gold-lt)}
+nav button:focus-visible{outline:1px solid var(--lav);outline-offset:3px}
+.remind{border-top:var(--hair) solid rgba(199,167,103,.35)}
+header.top .remind .in{padding-block:10px;align-items:center;gap:8px 18px;font-size:17px;font-weight:500;color:var(--lit)}
+.remind svg{flex:none}
+.remind span{flex:1 1 260px;min-width:0}
+.remind b{font-weight:600;color:var(--gold-lt)}
+.remind .link,.phead .link{color:var(--gold-lt);border-color:rgba(199,167,103,.5)}
+.remind .link:hover,.phead .link:hover{color:var(--lit);border-color:var(--lit)}
+.remind svg circle:last-child,.phead svg circle:last-child{stroke:rgba(199,167,103,.6)}
+
+input,textarea,select{font:inherit;color:inherit;background:transparent;border:0;border-bottom:var(--hair) solid var(--line);border-radius:0;padding:6px 0;width:100%}
+select{padding-right:4px;cursor:pointer}
+select option{background:var(--paper);color:var(--ink)}
+textarea{border:var(--hair) solid var(--line);padding:10px 12px;resize:vertical;min-height:88px;line-height:1.5}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--gold)}
+:focus-visible{outline:1px solid var(--gold);outline-offset:2px}
+::placeholder{color:var(--muted);opacity:.7;font-style:italic}
+
+a.btn{text-decoration:none;display:inline-block}
+.btn{appearance:none;background:var(--ombre);border:var(--hair) solid var(--navy);color:var(--lit);font:500 11px/1 var(--body);letter-spacing:.18em;text-transform:uppercase;padding:11px 16px;cursor:pointer;white-space:nowrap}
+.btn:hover{background:var(--navy);color:var(--gold-lt)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.ghost:hover{background:transparent;border-color:var(--gold);color:var(--gold)}
+.btn.warn{background:transparent;color:var(--warn);border-color:var(--warn)}
+.btn.warn:hover{background:var(--warn);color:var(--bg)}
+.btn:disabled{opacity:.4;pointer-events:none}
+.link{all:unset;cursor:pointer;font:500 11px/1 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--gold);border-bottom:var(--hair) solid var(--line);padding-bottom:2px}
+.link:hover{color:var(--ink);border-color:var(--ink)}
+.link.warn{color:var(--warn)}
+.link:disabled{opacity:.3;cursor:default;pointer-events:none}
+.link:focus-visible{outline:1px solid var(--lav);outline-offset:3px}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.seg{display:inline-flex;flex-wrap:wrap;border:var(--hair) solid var(--line)}
+.seg button{all:unset;cursor:pointer;padding:5px 10px;font:500 10.5px/1.2 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--ombre);color:var(--gold-lt)}
+.seg button:focus-visible{outline:1px solid var(--lav)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{all:unset;cursor:pointer;padding:5px 10px;font:500 10.5px/1.2 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);border:var(--hair) solid var(--line)}
+.chip:hover{border-color:var(--gold);color:var(--gold)}
+.chip[aria-pressed="true"]{background:var(--ombre);color:var(--gold-lt);border-color:var(--navy)}
+.chip:focus-visible{outline:1px solid var(--lav)}
+.stars{color:var(--gold-lt);display:flex;justify-content:center;gap:14px}
+.stars svg{width:11px;height:11px;display:block}
+.empty{padding:40px 0;color:var(--muted);font-style:italic}
+.notice{border:var(--hair) solid var(--warn);color:var(--warn);padding:12px 16px;margin-bottom:28px;font-size:15px}
+.hintbar{display:flex;gap:10px 18px;flex-wrap:wrap;align-items:baseline;border:var(--hair) solid var(--line);padding:12px 16px;margin-bottom:28px;font-size:15px;color:var(--muted);font-style:italic}
+.check{display:inline-flex;gap:8px;align-items:center;cursor:pointer}
+.check input{width:auto;accent-color:var(--navy)}
+.mrow{display:flex;gap:6px;align-items:center;font-size:13.5px;color:var(--muted);margin-top:4px}
+.mrow svg{flex:none}
+
+/* ---------- Dashboard ---------- */
+body{overflow-x:clip}
+.today-head{text-align:center;padding:48px 20px 84px;margin:-36px calc(50% - 50vw) 0;background:linear-gradient(180deg,var(--navy) 0%,var(--slate) 48%,rgba(61,69,99,.35) 72%,rgba(61,69,99,0) 100%)}
+.today-head h1{font-size:clamp(34px,5vw,52px);line-height:1.08;margin-top:12px;color:var(--lit)}
+.dash{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px);padding-top:8px}
+.dash>section{min-width:0;display:flex;flex-direction:column;gap:18px}
+.dash h2{font-size:30px}
+.moon-main{display:flex;gap:26px;align-items:center}
+.moon-main svg{flex:none}
+.moon-facts{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;font-size:15.5px;font-variant-numeric:tabular-nums}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center;border-top:var(--hair) solid var(--line);padding-top:16px}
+.week small{display:block;font:500 10px/1.4 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:6px}
+.guide{margin:0;padding:0;list-style:none;display:grid;gap:7px;font-size:16px}
+.guide li{display:grid;grid-template-columns:9px minmax(0,1fr);gap:12px;align-items:baseline}
+.guide svg{width:9px;height:9px;color:var(--gold)}
+.mine{border-top:var(--hair) solid var(--line);padding-top:16px;display:flex;flex-direction:column;gap:10px}
+.mine .row{gap:8px 18px}
+.recent{margin-top:56px;border-top:var(--hair) solid var(--line);padding-top:28px}
+.recent>h2{font-size:30px;margin:6px 0 18px}
+.remset{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin-top:22px;font-size:15.5px}
+.remset select{width:auto}
+.remwrap{margin:0 0 34px}
+.remwrap .lab{font-size:12.5px;font-weight:600}
+.remwrap.mine{background:var(--paper);border:1px solid var(--gold);padding:18px 24px 4px;box-shadow:0 14px 30px -24px var(--shade)}
+.remwrap.mine .rems{border-bottom:0}
+.remwrap.mine>p{margin-bottom:16px;font-size:17px}
+.remwrap+.remwrap{margin-top:0}
+.cstar{width:46px;height:46px;flex:none;border:var(--hair) solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold)}
+.cstar svg{width:14px;height:14px}
+.rem .links{display:flex;gap:6px 16px;flex-wrap:wrap;margin-top:8px}
+.rem .links .link{margin-top:0}
+.crf{grid-template-columns:120px minmax(0,1fr)}
+.combo{position:relative;min-width:0}
+.combo input{padding-right:34px}
+.combo-tog{all:unset;position:absolute;right:0;top:3px;width:30px;height:30px;display:grid;place-items:center;cursor:pointer;color:var(--gold)}
+.combo-tog:focus-visible{outline:1px solid var(--gold)}
+.combo-tog svg{width:12px;height:12px}
+.combo-list{position:absolute;left:0;right:0;top:40px;z-index:5;background:var(--bg);border:var(--hair) solid var(--line);box-shadow:0 18px 40px -20px var(--shade);max-height:232px;overflow-y:auto}
+.combo-list button{all:unset;box-sizing:border-box;display:flex;justify-content:space-between;align-items:baseline;gap:12px;width:100%;padding:8px 12px;cursor:pointer;font-size:16.5px}
+.combo-list button:hover,.combo-list button:focus-visible{background:var(--paper);color:var(--gold)}
+.combo-list small{font:500 10px/1.8 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.combo-list p{padding:10px 12px;font-style:italic;font-size:15px}
+.combo .mrow{font-style:italic}
+.crf textarea{background:var(--paper)}
+.rems{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0 32px;border-bottom:var(--hair) solid var(--line);margin-top:6px}
+.rem{display:flex;gap:16px;align-items:center;padding:16px 0 18px;min-width:0}
+.rem svg{flex:none}
+.rem h3{font-size:30px;font-weight:600;line-height:1.15;margin:4px 0 3px}
+.rem p{font-size:17px;font-weight:500;color:var(--ink)}
+.rem:not(.soon) .lab{color:var(--muted)}
+.rem .link{display:inline-block;margin-top:8px}
+
+/* ---------- Attachment face (shared) ---------- */
+.face{background:var(--paper);border:var(--hair) solid var(--line);overflow:hidden;position:relative;border-radius:8px}
+.face img{width:100%;height:auto;min-height:70px;display:block}
+.face.noimg::after{content:"No preview";position:absolute;inset:0;display:grid;place-items:center;font:italic 13px var(--body);color:var(--muted)}
+.face.noimg img{visibility:hidden}
+
+/* ---------- Entry page ---------- */
+.bar{display:flex;align-items:center;gap:12px 20px;flex-wrap:wrap;margin:0 0 12px}
+.bar .saved{margin-left:auto;font-size:13px;color:var(--muted);font-style:italic}
+.spread-name{display:block;text-align:center;font:400 clamp(30px,4.4vw,44px)/1.2 var(--display);border-bottom-color:transparent;margin:30px auto 26px;max-width:720px}
+.spread-name:hover{border-bottom-color:var(--line)}
+.meta{display:grid;grid-template-columns:110px minmax(0,460px);gap:10px 16px;align-items:baseline}
+.meta .lab{padding-top:8px}
+.meta .chips{margin-top:10px}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 36px;margin-top:38px}
+.fields label{display:flex;flex-direction:column;gap:8px;min-width:0}
+.fields .wide{grid-column:1/-1}
+.fields textarea{background:var(--paper);min-height:120px}
+.fields .tall textarea{min-height:210px}
+.drop{margin-top:44px;border:var(--hair) dashed var(--ink);background:radial-gradient(var(--dot) .75px,transparent 1px) 0 0/20px 20px,linear-gradient(180deg,rgba(29,36,64,.14),rgba(29,36,64,0) 70%),var(--paper);padding:34px 20px;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
+.drop h3{font-size:26px}
+.drop.over{border:var(--hair) solid var(--gold);outline:1px solid var(--gold);outline-offset:3px}
+.aimg{display:flex;flex-wrap:wrap;gap:26px 24px;margin-top:26px}
+.aimg:empty,.adoc:empty{display:none}
+.att{margin:0;flex:0 1 170px;min-width:0;display:flex;flex-direction:column;gap:8px}
+.att[draggable="true"]{cursor:grab}
+.att.dragging{opacity:.35}
+.att.over .face{outline:1px solid var(--gold);outline-offset:3px}
+.att .face{cursor:pointer}
+.covertag{position:absolute;left:6px;top:6px;z-index:1;background:var(--navy);color:var(--gold-lt);font:500 9.5px/1 var(--body);letter-spacing:.16em;text-transform:uppercase;padding:4px 6px}
+.ahint{margin-top:22px;font-size:15px;font-style:italic}
+.ahint+.aimg{margin-top:14px}
+.att .face:hover{border-color:var(--gold)}
+.att figcaption{font-size:14px;font-style:italic;text-align:center;overflow-wrap:anywhere;color:var(--muted)}
+.nctl{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+.adoc{margin-top:26px;border-top:var(--hair) solid var(--line)}
+.doc{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px 16px;align-items:center;padding:14px 0;border-bottom:var(--hair) solid var(--line)}
+.doc .nm{overflow-wrap:anywhere}
+.doc .nm small{color:var(--muted);font-size:14px;margin-left:8px;font-variant-numeric:tabular-nums}
+.foot{display:flex;gap:12px 20px;flex-wrap:wrap;align-items:center;margin-top:36px;justify-content:flex-end}
+
+/* ---------- Panel ---------- */
+.panel{position:fixed;top:0;right:0;bottom:0;width:min(400px,100%);background:var(--bg);border-left:var(--hair) solid var(--line);z-index:50;overflow-y:auto;transform:translateX(102%);transition:transform .32s cubic-bezier(.3,.7,.2,1);box-shadow:-30px 0 60px -40px var(--shade)}
+.panel.open{transform:none}
+.phead{background:var(--ombre);padding:calc(22px + env(safe-area-inset-top,0px)) 26px 28px;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
+.phead .x{align-self:flex-end}
+.phead h2{font-size:32px;line-height:1.1;color:var(--lit)}
+.phead .lab{color:var(--gold-lt)}
+.pbody{padding:22px 26px calc(30px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:18px}
+.mean{border-top:var(--hair) solid var(--line);padding-top:12px}
+.mean:first-child{border-top:0;padding-top:0}
+.mean p{white-space:pre-wrap;margin-top:6px;font-size:16px}
+
+/* ---------- Lists ---------- */
+.list-head{display:flex;gap:20px;align-items:end;flex-wrap:wrap;margin-bottom:26px}
+.list-head h1{font-size:44px;flex:1 1 auto}
+.search{flex:0 1 340px;min-width:0}
+.search input{font-size:18px}
+.filters{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin:-6px 0 24px}
+.filters:empty{display:none}
+.filters select{width:auto;font-size:15.5px}
+.entries{border-top:var(--hair) solid var(--line)}
+.entry{display:grid;grid-template-columns:150px minmax(0,1fr) auto;gap:8px 24px;align-items:center;padding:18px 0;border-bottom:var(--hair) solid var(--line)}
+.entry .d{font-size:15px;color:var(--muted);font-variant-numeric:tabular-nums}
+/* Thumbnail column sits between the category column and the entry; every thumbnail is the same 112px rounded square. */
+.entries.pics .entry{grid-template-columns:150px 112px minmax(0,1fr) auto}
+.tcell{align-self:center}
+.thumb{width:112px;height:112px;border-radius:12px;cursor:pointer}
+.thumb:hover{border-color:var(--gold)}
+.thumb img{height:100%;min-height:0;object-fit:cover}
+.thumb.noimg::after{content:""}
+.entry .t{font:400 23px/1.2 var(--display);cursor:pointer}
+.entry .t:hover{color:var(--gold)}
+.entry .t.still,.entry .t.still:hover{cursor:default;color:var(--ink)}
+.entry .s{font-size:15px;color:var(--muted)}
+.clamp2{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:4px}
+.acts{display:flex;gap:16px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.tag{font:500 9.5px/1 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--gold);border:var(--hair) solid var(--gold);padding:3px 6px;margin-left:8px;vertical-align:middle;white-space:nowrap}
+.tag.on{background:var(--navy);color:var(--gold-lt);border-color:var(--navy)}
+.tag.off{color:var(--muted);border-color:var(--line)}
+.doc .tag{margin:0}
+
+/* ---------- Index: one item per row, A to Z; fields are plain text on the page, with a hairline only on hover or focus ---------- */
+.ixhead,.ixe{display:grid;grid-template-columns:260px minmax(0,1fr) minmax(0,1fr);gap:8px 40px}
+.ixhead{padding-bottom:10px;border-bottom:var(--hair) solid var(--line)}
+.ixg{display:flex;align-items:baseline;gap:12px;font-size:32px;margin:4px 0 22px}
+.ixg svg{width:11px;height:11px;color:var(--gold);flex:none;align-self:center}
+.ixg small{font:italic 400 15px/1 var(--body);color:var(--muted)}
+.ixe{align-items:start;padding:16px 0 18px;border-bottom:var(--hair) solid var(--dot)}
+.ixitem{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0}
+.ixname{font:400 26px/1.2 var(--display);padding:2px 0;border-bottom-color:transparent}
+.ixcat{width:auto;max-width:100%;font:500 11px/1.3 var(--body);letter-spacing:.18em;text-transform:uppercase;color:var(--gold);padding:2px 0;border-bottom-color:transparent}
+.ixlinks{display:flex;gap:6px 16px;flex-wrap:wrap;margin-top:8px}
+.ixlinks:empty{display:none}
+.ixe [data-a^="del"]{opacity:0}
+.ixe:hover [data-a^="del"],.ixe:focus-within [data-a^="del"]{opacity:1}
+@media (hover:none){.ixe [data-a^="del"]{opacity:1}}
+.ixcol{min-width:0;padding-top:9px}
+.ixl{display:none;color:var(--muted);margin-bottom:2px}
+.bare{border:0;border-bottom:var(--hair) solid transparent;background:transparent;padding:1px 0;min-height:0;resize:none;overflow:hidden;line-height:1.5;font-size:16.5px;field-sizing:content}
+.ixcat:hover,.ixname:hover,.bare:hover{border-bottom-color:var(--line)}
+.ixcat:focus,.ixname:focus,.bare:focus{border-bottom-color:var(--gold)}
+
+/* ---------- Runes ---------- */
+.rsec{margin-top:46px}
+.rsec:first-of-type{margin-top:8px}
+.rhead{display:flex;gap:16px;align-items:end;justify-content:space-between;flex-wrap:wrap;padding-bottom:12px;border-bottom:var(--hair) solid var(--line)}
+.rhead h2{font-size:32px;margin-top:4px}
+.drop.slim{margin-top:22px;padding:18px 20px}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:34px 32px;margin-top:28px}
+.rgrid .empty{grid-column:1/-1;padding:0}
+.rune{display:flex;flex-direction:column;gap:6px;min-width:0}
+.rface{aspect-ratio:1;cursor:pointer;background:radial-gradient(var(--dot) .75px,transparent 1px) 0 0/20px 20px,var(--paper)}
+.rface img{height:100%;min-height:0;object-fit:contain;padding:10px}
+.rface:hover{border-color:var(--gold)}
+.rune.dragging{opacity:.35}
+.rune.over .rface{outline:1px solid var(--gold);outline-offset:3px}
+.rgrid{position:relative}
+.rface{touch-action:none;user-select:none;-webkit-user-select:none}
+.rline{position:absolute;width:2px;border-radius:2px;background:var(--gold);opacity:.75;box-shadow:0 0 0 3px rgba(142,111,51,.14);pointer-events:none}
+.rune .ixname{font-size:23px}
+.rune .nctl{justify-content:flex-start;margin-top:4px}
+.board{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:26px;align-items:start}
+.pad{border:var(--hair) solid var(--line);background:var(--paper);border-radius:8px;overflow:hidden}
+.pad canvas{display:block;width:100%;height:auto;touch-action:none;cursor:crosshair}
+.btools{display:flex;flex-direction:column;gap:16px;min-width:0}
+.btools .lab{margin-bottom:6px}
+.btools textarea{background:var(--paper)}
+.tgrid{display:flex;flex-wrap:wrap;gap:6px}
+.tbtn{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-width:74px;padding:9px 8px 7px;border:var(--hair) solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink);font:500 10px/1.2 var(--body);letter-spacing:.12em;text-transform:uppercase;text-align:center}
+.tbtn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.2}
+.tbtn:hover{border-color:var(--gold);color:var(--gold)}
+.tbtn[aria-pressed="true"]{background:var(--ombre);border-color:var(--navy);color:var(--gold-lt)}
+.tbtn:focus-visible{outline:1px solid var(--lav);outline-offset:2px}
+.tbtn:disabled{opacity:.35;pointer-events:none}
+.tbtn.sq{min-width:0;width:40px;height:40px;padding:0}
+.btools .note{font-size:14px;font-style:italic;color:var(--muted);margin-top:6px}
+.btools input[type=range]{border:0;padding:0;accent-color:var(--navy)}
+
+/* ---------- Dialogs ---------- */
+dialog{border:var(--hair) solid var(--line);background:var(--bg);color:var(--ink);padding:0;width:min(880px,calc(100% - 32px));max-height:88vh}
+dialog::backdrop{background:var(--shade)}
+.dlg{padding:26px clamp(18px,3vw,32px) 30px;display:flex;flex-direction:column;gap:18px}
+.dlg-head{display:flex;gap:16px;align-items:baseline;flex-wrap:wrap}
+.dlg-head h2{font-size:28px;flex:1 1 auto;min-width:0;overflow-wrap:anywhere}
+.dlg img{max-width:100%;max-height:64vh;object-fit:contain;align-self:center}
+
+/* ---------- Data ---------- */
+.data{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,64px);border-top:var(--hair) solid var(--line);padding-top:32px}
+.data section{display:flex;flex-direction:column;gap:14px;align-items:flex-start;min-width:0}
+.data h2{font-size:28px}
+.data p{max-width:62ch}
+.stat{font-variant-numeric:tabular-nums}
+label.file{position:relative;overflow:hidden}
+label.file input{position:absolute;inset:0;opacity:0;cursor:pointer}
+
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:var(--ombre);color:var(--gold-lt);padding:10px 18px;font-size:15px;opacity:0;transition:.25s;z-index:80;pointer-events:none;max-width:calc(100% - 32px)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:760px){
+  .dash,.data,.fields,.board,.ixe{grid-template-columns:1fr}
+  .ixhead{display:none}
+  .ixl{display:block}
+  .ixcol{padding-top:0}
+  .entry,.entries.pics .entry{grid-template-columns:minmax(0,1fr)}
+  .tcell{min-height:0}
+  .tcell:empty{display:none}
+  .thumb{position:static;transform:none;height:96px;width:96px}
+  .acts{justify-content:flex-start}
+  .meta{grid-template-columns:90px minmax(0,1fr)}
+  .doc{grid-template-columns:auto minmax(0,1fr)}
+  .doc .nctl{grid-column:1/-1;justify-content:flex-start}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<header class="top">
+  <div class="in">
+    <div class="brand" id="brand" tabindex="0">Werk Your Magick <span>·</span> Grimoire</div>
+    <nav id="nav">
+      <button data-v="today">Today</button>
+      <button data-v="spells">Grimoire</button>
+      <button data-v="index">Index</button>
+      <button data-v="runes">Runes</button>
+      <button data-v="records">Records</button>
+      <button data-v="oracles">Fortune Telling</button>
+      <button data-v="data">Export / Import</button>
+    </nav>
+  </div>
+  <div class="remind" id="remind" hidden></div>
+</header>
+
+<main class="wrap" id="main"></main>
+
+<aside class="panel" id="panel" aria-label="Spell details"></aside>
+<dialog id="dlg"></dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* ================= helpers ================= */
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2));
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const todayISO=()=>iso(new Date());
+const fmtDate=s=>{if(!s)return 'Undated';const d=new Date(s+'T00:00');return isNaN(d)?s:d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})};
+const dShort=t=>new Date(t).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'});
+const tShort=t=>new Date(t).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
+const uniq=a=>[...new Set(a.filter(Boolean))].sort((x,y)=>x.localeCompare(y));
+const plural=(n,w)=>`${n} ${w}${n===1?'':'s'}`;
+const fmtSize=b=>b>=1048576?(b/1048576).toFixed(1)+' MB':Math.max(1,Math.round(b/1024))+' KB';
+let toastT;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),2400)}
+const star='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0C10.8 6.6 13.4 9.2 20 10C13.4 10.8 10.8 13.4 10 20C9.2 13.4 6.6 10.8 0 10C6.6 9.2 9.2 6.6 10 0Z" fill="currentColor"/></svg>';
+
+/* ================= IndexedDB: entries ================= */
+const STORES=['spells','records','oracles','index','runes','reminders'];
+const idb={db:null,
+  open(){return new Promise((res,rej)=>{const r=indexedDB.open('magick-grimoire',4);
+    r.onupgradeneeded=()=>{const d=r.result;STORES.forEach(s=>{if(!d.objectStoreNames.contains(s))d.createObjectStore(s,{keyPath:'id'})});if(!d.objectStoreNames.contains('settings'))d.createObjectStore('settings',{keyPath:'key'})};
+    r.onsuccess=()=>{this.db=r.result;res()};r.onerror=()=>rej(r.error)})},
+  run(store,mode,fn){return new Promise((res,rej)=>{const t=this.db.transaction(store,mode);const r=fn(t.objectStore(store));t.oncomplete=()=>res(r&&r.result);t.onerror=()=>rej(t.error)})},
+  all(s){return this.run(s,'readonly',o=>o.getAll())},
+  put(s,v){return this.run(s,'readwrite',o=>o.put(v))},
+  del(s,k){return this.run(s,'readwrite',o=>o.delete(k))}
+};
+
+/* ================= OPFS: photos and documents ================= */
+const files={dir:null,ok:false,urls:new Map(),
+  async init(){try{const root=await navigator.storage.getDirectory();this.dir=await root.getDirectoryHandle('attachments',{create:true});this.ok=true;navigator.storage.persist?.().catch(()=>{})}catch(e){this.ok=false}},
+  async write(id,blob){const fh=await this.dir.getFileHandle(id,{create:true});const w=await fh.createWritable();await w.write(blob);await w.close();this.forget(id)},
+  async read(id){return (await this.dir.getFileHandle(id)).getFile()},
+  async url(id){if(!id||!this.ok)return '';if(this.urls.has(id))return this.urls.get(id);try{const u=URL.createObjectURL(await this.read(id));this.urls.set(id,u);return u}catch{return ''}},
+  forget(id){const u=this.urls.get(id);if(u){URL.revokeObjectURL(u);this.urls.delete(id)}},
+  async remove(id){if(!this.ok||!id)return;try{await this.dir.removeEntry(id)}catch{}this.forget(id)}
+};
+async function hydrate(root=document){await Promise.all($$('img[data-f]',root).map(async img=>{const f=img.closest('.face');const u=await files.url(img.dataset.f);if(u){img.src=u;f&&f.classList.remove('noimg')}else f&&f.classList.add('noimg')}))}
+const opfsNote=()=>files.ok?'':`<div class="notice">This browser view can't reach its private file system, so photos and documents can't be saved here. Open the grimoire in Chrome, Edge, Firefox or Safari directly.</div>`;
+async function saveBlob(name,blob){
+  try{const dl=window.claude?.use?await window.claude.use('downloads'):null;
+    if(dl){await dl.save({filename:name,data:blob});return 'saved'}
+    const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);return 'saved'}
+  catch(e){return e?.code==='declined'?'cancelled':'failed'}}
+
+/* ================= state ================= */
+const S={spells:[],records:[],oracles:[],index:[],runes:[],reminders:[]};
+let settings={},view='today',cur=null,curKind=null,curIsNew=false;
+const filt={spells:{q:'',type:'',cat:'',phase:''},records:{q:'',status:'',spell:''},oracles:{q:'',deity:'',method:''}};
+async function loadAll(){for(const s of STORES)S[s]=await idb.all(s);const st=await idb.all('settings');settings={};st.forEach(s=>settings[s.key]=s)}
+async function setSetting(key,obj){settings[key]={key,...obj};await idb.put('settings',settings[key])}
+
+/* ================= moon ================= */
+/* True phase times from Meeus, Astronomical Algorithms ch. 49 (main periodic terms); good to a few minutes. */
+const SYN=29.530588861,RAD=Math.PI/180;
+function phaseT(k){
+  const T=k/1236.85,E=1-.002516*T,sin=Math.sin,cos=Math.cos,
+    M=(2.5534+29.1053567*k)*RAD,Mp=(201.5643+385.81693528*k+.0107582*T*T)*RAD,F=(160.7108+390.67050284*k-.0016118*T*T)*RAD,O=(124.7746-1.56375588*k)*RAD;
+  let j=2451550.09766+SYN*k+.00015437*T*T;
+  const q=Math.round((k-Math.floor(k))*4);
+  if(q%2===0){const c=q?[-.40614,.17302,.01614,.01043,.00734,-.00515,.00209]:[-.4072,.17241,.01608,.01039,.00739,-.00514,.00208];
+    j+=c[0]*sin(Mp)+c[1]*E*sin(M)+c[2]*sin(2*Mp)+c[3]*sin(2*F)+c[4]*E*sin(Mp-M)+c[5]*E*sin(Mp+M)+c[6]*E*E*sin(2*M)
+      -.00111*sin(Mp-2*F)-.00057*sin(Mp+2*F)+.00056*E*sin(2*Mp+M)-.00042*sin(3*Mp)+.00042*E*sin(M+2*F)+.00038*E*sin(M-2*F)-.00024*E*sin(2*Mp-M)-.00017*sin(O)}
+  else{j+=-.62801*sin(Mp)+.17172*E*sin(M)-.01183*E*sin(Mp+M)+.00862*sin(2*Mp)+.00804*sin(2*F)+.00454*E*sin(Mp-M)+.00204*E*E*sin(2*M)
+      -.0018*sin(Mp-2*F)-.0007*sin(Mp+2*F)-.0004*sin(3*Mp)-.00034*E*sin(2*Mp-M)+.00032*E*sin(M+2*F)+.00032*E*sin(M-2*F)-.00028*E*E*sin(Mp+2*M)+.00027*E*sin(2*Mp+M)-.00017*sin(O);
+    const W=.00306-.00038*E*cos(M)+.00026*cos(Mp)-.00002*cos(Mp-M)+.00002*cos(Mp+M)+.00002*cos(2*F);j+=q===1?W:-W}
+  return (j-2440587.5)*864e5-69e3}
+const KEYS=['new','wxc','fq','wxg','full','wng','lq','wnc'];
+function moonAt(d){const t=+d;let n=Math.floor((t/864e5+2440587.5-2451550.09766)/SYN);
+  while(phaseT(n)>t)n--;while(phaseT(n+1)<=t)n++;
+  const ts=[0,.25,.5,.75,1].map(f=>phaseT(n+f));let i=0;while(i<3&&t>=ts[i+1])i++;
+  const p=(i+(t-ts[i])/(ts[i+1]-ts[i]))/4,b=Math.floor(p*8+.5)%8;
+  return {p,n,age:(t-ts[0])/864e5,illum:(1-Math.cos(2*Math.PI*p))/2,key:b===0&&p>.5?'dark':KEYS[b]}}
+function upcoming(from,count){const n=moonAt(from).n,out=[];
+  for(let i=0;out.length<count+3;i++){const t=phaseT(n+i/4),q=i%4;
+    if(q===0&&t-864e5>=from)out.push({key:'dark',t:t-864e5});
+    if(t>=from)out.push({key:['new','fq','full','lq'][q],t})}
+  return out.sort((a,b)=>a.t-b.t).slice(0,count)}
+function moonSVG(p,r){const cx=r+1,cy=r+1,c=Math.cos(2*Math.PI*p),k=r*Math.abs(c),cres=c>0,wax=p<.5;
+  const d=`M${cx} ${cy-r}A${r} ${r} 0 0 ${wax?1:0} ${cx} ${cy+r}A${k} ${r} 0 0 ${wax?(cres?0:1):(cres?1:0)} ${cx} ${cy-r}Z`;
+  return `<svg width="${2*r+2}" height="${2*r+2}" viewBox="0 0 ${2*r+2} ${2*r+2}" aria-hidden="true"><circle cx="${cx}" cy="${cy}" r="${r}" fill="var(--night)"/><path d="${d}" fill="var(--lit)"/><circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="var(--line)" stroke-width=".5"/></svg>`}
+
+/* What each phase is traditionally used for. g = the group an entry's "Best moon" is matched against. */
+const PH={
+  new:{n:'New Moon',g:'new',h:'Begin again',p:'The sky is a blank slate. Set intentions and lay the groundwork for work that will build over the cycle.',good:['Setting intentions and new goals','New ventures, new love, fresh starts','Cleansing your space and tools','Refreshing altars and offerings']},
+  wxc:{n:'Waxing Crescent',g:'waxing',h:'Draw it in',p:'The light is growing, and so does whatever you feed. Constructive, attracting work starts here.',good:['Money, luck and success','Courage and motivation','Growing a relationship or friendship','Building on a new-moon intention']},
+  fq:{n:'First Quarter',g:'waxing',h:'Act and push through',p:'Half lit and gaining. A phase for decisions, effort and clearing whatever stands in the way of growth.',good:['Strength and willpower','Overcoming obstacles','Health and healing','Committing to work already begun']},
+  wxg:{n:'Waxing Gibbous',g:'waxing',h:'Refine and build',p:'Nearly full. Adjust the work in progress and give it a last push before the peak.',good:['Fine-tuning ongoing spellwork','Prosperity and abundance','Self-improvement','Preparing tools and jars for the full moon']},
+  full:{n:'Full Moon',g:'full',h:'Work at full power',p:'The peak of the cycle and the strongest night for most workings, especially anything that needs extra energy.',good:['Manifestation and major workings','Charging tools, crystals and moon water','Divination and prophetic dreams','Protection, healing and love','Speaking with deities and ancestors']},
+  wng:{n:'Waning Gibbous',g:'waning',h:'Give thanks, begin to release',p:'The light starts to recede. Take stock of what the full moon brought and begin letting go.',good:['Gratitude and offerings','Reflecting on and recording results','Undoing minor blocks','Sharing and teaching']},
+  lq:{n:'Last Quarter',g:'waning',h:'Banish and cut away',p:'Half lit and shrinking. The classic window for removing things from your life.',good:['Banishing negativity','Breaking habits and addictions','Cord cutting and endings','Clearing obstacles']},
+  wnc:{n:'Waning Crescent',g:'waning',h:'Rest and clear out',p:'The last sliver. Finish, cleanse and wind down before the cycle renews.',good:['Cleansing and purification','Closure and surrender','Rest and recovery','Clearing the altar']},
+  dark:{n:'Dark Moon',g:'dark',h:'Go inward',p:'The moon is hidden in the day or so before it turns new. Many witches rest now; others keep it for their deepest banishing.',good:['Shadow work and introspection','Banishing and binding','Protection and justice work','Divination into hidden matters','Rest']}
+};
+const EP={new:0,fq:.25,full:.5,lq:.75,dark:.975};
+const GROUPS={any:'Any phase',new:'New Moon',waxing:'Waxing Moon',full:'Full Moon',waning:'Waning Moon',dark:'Dark Moon'};
+const GP={new:.04,waxing:.22,full:.5,waning:.78,dark:.99};
+const TYPES=['Spell','Ritual','Charm','Recipe','Prayer','Offering','Notes'];
+const CATS=['Protection','Cleansing','Prosperity','Love','Healing','Banishing','Divination','Manifestation'];
+const STATUS={pending:'Awaiting result',worked:'Manifested',partial:'Partly',none:'No result'};
+const METHODS=['Tarot','Oracle cards','Pendulum','Moon blocks','Fortune sticks','Runes','Scrying','Dream','Meditation','Signs and omens'];
+const spellsFor=g=>S.spells.filter(s=>s.phase===g).sort((a,b)=>(a.title||'').localeCompare(b.title||''));
+const daysTo=t=>{const a=new Date();a.setHours(0,0,0,0);const b=new Date(t);b.setHours(0,0,0,0);return Math.round((b-a)/864e5)};
+const whenTxt=n=>n<=0?'today':n===1?'tomorrow':`in ${n} days`;
+const evDate=e=>dShort(e.t)+(e.key==='dark'?'':', '+tShort(e.t));
+const dateMoon=s=>{const d=new Date(s+'T20:00');return s&&!isNaN(d)?moonAt(d):null};
+
+/* ================= reminders ================= */
+const remindCfg=()=>({keys:['new','full','dark'],lead:3,dismissed:'',...(settings.remind||{})});
+const startOfToday=()=>{const d=new Date();d.setHours(0,0,0,0);return +d};
+function nextReminder(){const c=remindCfg();return upcoming(startOfToday(),10).find(e=>c.keys.includes(e.key)&&daysTo(e.t)<=c.lead&&c.dismissed!==e.key+iso(new Date(e.t)))}
+function drawRemind(){const el=$('#remind'),e=nextReminder();if(!e){el.hidden=true;el.innerHTML='';return}
+  const ph=PH[e.key],n=spellsFor(ph.g).length;el.hidden=false;
+  el.innerHTML=`<div class="in">${moonSVG(EP[e.key],9)}<span><b>${ph.n} ${whenTxt(daysTo(e.t))}</b> · ${evDate(e)}. ${ph.h}: ${ph.good.slice(0,2).join(', ').toLowerCase()}.</span>${n?`<button class="link" data-a="see">${n} in your grimoire</button>`:''}<button class="link" data-a="x">Dismiss</button></div>`;
+  el.onclick=async ev=>{const a=ev.target.dataset.a;if(!a)return;
+    if(a==='see'){Object.assign(filt.spells,{q:'',type:'',cat:'',phase:ph.g});go('spells')}
+    if(a==='x'){await setSetting('remind',{...remindCfg(),dismissed:e.key+iso(new Date(e.t))});drawRemind()}}}
+
+/* ================= navigation ================= */
+function go(v){flushSave();flushIndex();closePanel();view=v;const k=v==='edit'?curKind:v;
+  $$('#nav button').forEach(b=>b.setAttribute('aria-current',String(b.dataset.v===k)));
+  ({today:renderToday,spells:()=>renderList('spells'),records:()=>renderList('records'),oracles:()=>renderList('oracles'),data:renderData,edit:renderEdit,index:renderIndex,runes:renderRunes})[v]();
+  drawRemind();window.scrollTo(0,0)}
+$('#nav').onclick=e=>{const b=e.target.closest('button');b&&go(b.dataset.v)};
+$('#brand').onclick=()=>go('today');$('#brand').onkeydown=e=>{if(e.key==='Enter')go('today')};
+addEventListener('dragover',e=>e.preventDefault());addEventListener('drop',e=>e.preventDefault());
+addEventListener('pagehide',()=>{flushSave();flushIndex()});
+
+/* ================= custom reminders ================= */
+const REPS=[['once','Once'],['week','Every week'],['month','Every month'],['year','Every year'],['new','Every New Moon'],['full','Every Full Moon'],['dark','Every Dark Moon']];
+const WD=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const ord=n=>n+(n%10===1&&n!==11?'st':n%10===2&&n!==12?'nd':n%10===3&&n!==13?'rd':'th');
+const dayStart=d=>{d=new Date(d);d.setHours(0,0,0,0);return d};
+const parseISO=v=>new Date((v||'')+'T00:00');
+const crBlank=(init={})=>({id:uid(),title:'',spellId:'',rep:'month',dom:'1',wd:1,date:todayISO(),lead:7,note:'',start:todayISO(),created:Date.now(),updated:Date.now(),...init});
+function repText(r){const d=parseISO(r.date);
+  return r.rep==='once'?'Once, '+fmtDate(r.date):r.rep==='week'?'Every '+WD[+r.wd||0]
+    :r.rep==='month'?(r.dom==='last'?'Every end of the month':+r.dom===1?'Every start of the month':'Every month on the '+ord(+r.dom))
+    :r.rep==='year'?'Every year on '+(isNaN(d)?'a date not set':d.toLocaleDateString('en-GB',{day:'numeric',month:'long'})):'Every '+PH[r.rep].n}
+/* First occurrence on or after a given day; null when a one-off has passed. */
+function occFrom(r,from){const d=dayStart(from);
+  if(r.rep==='once'){const t=parseISO(r.date);return !isNaN(t)&&t>=d?t:null}
+  if(r.rep==='week'){const t=new Date(d);t.setDate(t.getDate()+((+r.wd-t.getDay()+7)%7));return t}
+  if(r.rep==='month'){for(let i=0;i<3;i++){const y=d.getFullYear(),m=d.getMonth()+i,last=new Date(y,m+1,0).getDate(),t=new Date(y,m,r.dom==='last'?last:Math.min(+r.dom||1,last));if(t>=d)return t}return null}
+  if(r.rep==='year'){const v=parseISO(r.date);if(isNaN(v))return null;for(let i=0;i<2;i++){const t=new Date(d.getFullYear()+i,v.getMonth(),v.getDate());if(t>=d)return t}return null}
+  const e=upcoming(+d,14).find(e=>e.key===r.rep);return e?dayStart(e.t):null}
+/* The occurrence a reminder is waiting on: the first one since it was made, or since it was last marked done. */
+function nextOcc(r){let base=parseISO(r.start);if(isNaN(base))base=dayStart(new Date());
+  if(r.done){const a=parseISO(r.done);a.setDate(a.getDate()+1);if(a>base)base=a}
+  return occFrom(r,base)}
+const crRefresh=()=>{view==='today'&&renderToday()};
+function crList(){const d=$('#dlg'),rows=S.reminders.map(r=>({r,o:nextOcc(r)})).sort((a,b)=>(a.o?+a.o:9e15)-(b.o?+b.o:9e15));
+  d.innerHTML=`<div class="dlg"><div class="dlg-head"><h2>Reminders</h2><button class="link" data-a="add">Add reminder</button><button class="link" data-a="x">Close</button></div>
+   ${rows.length?`<div class="entries">${rows.map(({r,o})=>{const n=o?daysTo(o):0;return `<div class="entry" data-id="${r.id}"><div class="d">${o?dShort(o)+'<br>'+(n<0?'overdue':whenTxt(n)):'Finished'}</div>
+     <div style="min-width:0"><div class="t" data-a="edit">${esc(r.title)}</div><div class="s">${repText(r)}${r.note?'. '+esc(r.note):''}</div></div>
+     <div class="acts"><button class="link" data-a="edit">Edit</button><button class="link" data-a="dup">Duplicate</button><button class="link warn" data-a="del">Delete</button></div></div>`}).join('')}</div>`
+     :'<p class="empty">No reminders yet. Add one for anything you repeat, such as a spell at the start of every month.</p>'}</div>`;
+  d.onclick=async e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,r=S.reminders.find(i=>i.id===b.closest('.entry')?.dataset.id);
+    if(a==='x')d.close();if(a==='add')crForm(crBlank());if(a==='edit'&&r)crForm(r);
+    if(a==='dup'&&r){const n={...r,id:uid(),title:r.title+' (copy)',start:todayISO(),created:Date.now(),updated:Date.now()};delete n.done;S.reminders.push(n);await idb.put('reminders',n);crList();crRefresh();toast('Reminder duplicated')}
+    if(a==='del'){b.dataset.a='del2';b.textContent='Confirm delete';return}
+    if(a==='del2'&&r){await idb.del('reminders',r.id);S.reminders=S.reminders.filter(i=>i!==r);crList();crRefresh();toast('Deleted')}};
+  d.open||d.showModal()}
+function crForm(r){const d=$('#dlg'),isNew=!S.reminders.includes(r);
+  d.innerHTML=`<div class="dlg"><div class="dlg-head"><h2>${isNew?'New reminder':'Edit reminder'}</h2>${S.reminders.length?'<button class="link" data-a="back">All reminders</button>':''}<button class="link" data-a="x">Close</button></div>
+   <div class="meta crf">
+    <span class="lab">Reminder</span><div class="combo"><input id="cr-title" placeholder="Type your own reminder, or a keyword to find a spell" value="${esc(r.title||'')}" aria-label="Reminder name: type your own or search your grimoire" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="cr-sug">
+      <div class="combo-list" id="cr-sug" role="listbox" hidden></div><span class="mrow" id="cr-link"></span></div>
+    <span class="lab">Repeats</span><select id="cr-rep" aria-label="Repeats">${optHTML(r.rep,REPS)}</select>
+    <span class="lab" id="cr-wl">On</span><div id="cr-when"></div>
+    <span class="lab">Show from</span><select id="cr-lead" aria-label="Show from">${optHTML(String(r.lead??7),[['0','On the day'],['1','1 day before'],['3','3 days before'],['7','7 days before'],['14','14 days before'],['4000','Always']])}</select>
+    <span class="lab">Note</span><textarea id="cr-note" placeholder="What to prepare or remember" aria-label="Note">${esc(r.note||'')}</textarea>
+   </div>
+   <div class="row" style="justify-content:flex-end"><span class="muted" id="cr-s" style="font-size:15px;font-style:italic"></span><button class="btn" data-a="save">Save reminder</button></div></div>`;
+  const when=()=>{const v=$('#cr-rep').value,w=$('#cr-when');$('#cr-wl').hidden=w.hidden=!!PH[v];
+    w.innerHTML=v==='week'?`<select id="cr-wd" aria-label="Day of the week">${optHTML(String(r.wd??1),WD.map((n,i)=>[String(i),n]))}</select>`
+      :v==='month'?`<select id="cr-dom" aria-label="Day of the month">${optHTML(String(r.dom??1),[['1','Start of the month (1st)'],...Array.from({length:27},(_,i)=>[String(i+2),'The '+ord(i+2)]),['last','End of the month (last day)']])}</select>`
+      :v==='once'||v==='year'?`<input id="cr-date" type="date" value="${esc(r.date||todayISO())}" style="width:auto" aria-label="Date">`:''};
+  when();$('#cr-rep').onchange=when;
+  let pick=S.spells.some(i=>i.id===r.spellId)?r.spellId:'';
+  const ti=$('#cr-title'),sug=$('#cr-sug'),low=v=>(v||'').trim().toLowerCase();
+  const linkNote=()=>{const sp=S.spells.find(i=>i.id===pick);$('#cr-link').textContent=sp?`Linked to your grimoire entry “${sp.title||'Untitled'}”`:'Custom reminder, not linked to a grimoire entry'};
+  const showSug=()=>{const w=low(ti.value).split(/\s+/).filter(Boolean);if(!w.length){hideSug();return}
+    const m=[...S.spells].sort(order.spells).filter(i=>(t=>w.every(x=>t.includes(x)))(low([i.title,i.type,...(i.cats||[]),i.intention,i.materials].join(' ')))).slice(0,8);
+    sug.innerHTML=m.length?m.map(i=>`<button type="button" role="option" data-pick="${i.id}"><span>${esc(i.title||'Untitled')}</span><small>${esc(i.type||'')}</small></button>`).join('')
+      :`<p class="muted">${S.spells.length?'No spell matches. Your text will be saved as a custom reminder.':'Your grimoire has no entries yet.'}</p>`;
+    sug.hidden=false;ti.setAttribute('aria-expanded','true')};
+  const hideSug=()=>{sug.hidden=true;ti.setAttribute('aria-expanded','false')};
+  ti.oninput=()=>{const ex=S.spells.find(i=>low(ti.value)&&low(i.title)===low(ti.value));pick=ex?ex.id:'';linkNote();showSug()};
+  ti.onfocus=()=>showSug();ti.onblur=()=>setTimeout(hideSug,160);
+  ti.onkeydown=e=>{if(e.key==='Escape'&&!sug.hidden){e.preventDefault();hideSug()}};
+  sug.onmousedown=e=>e.preventDefault();
+  sug.onclick=e=>{const b=e.target.closest('[data-pick]');if(!b)return;const sp=S.spells.find(i=>i.id===b.dataset.pick);if(!sp)return;pick=sp.id;ti.value=sp.title||'';linkNote();hideSug()};
+  linkNote();
+  d.onclick=async e=>{const a=e.target.dataset.a;if(!e.target.closest('.combo'))hideSug();if(a==='x')d.close();if(a==='back')crList();
+    if(a==='save'){const title=$('#cr-title').value.trim();if(!title){$('#cr-s').textContent='Give the reminder a name.';return}
+      Object.assign(r,{title,spellId:pick,rep:$('#cr-rep').value,lead:+$('#cr-lead').value,note:$('#cr-note').value.trim(),updated:Date.now()});
+      if($('#cr-wd'))r.wd=+$('#cr-wd').value;if($('#cr-dom'))r.dom=$('#cr-dom').value;if($('#cr-date'))r.date=$('#cr-date').value;
+      if(isNew)S.reminders.push(r);await idb.put('reminders',r);d.close();crRefresh();toast('Reminder saved')}};
+  d.open||d.showModal()}
+
+/* ================= today ================= */
+function renderToday(){
+  const now=new Date(),m=moonAt(now),ph=PH[m.key],up=upcoming(startOfToday(),8),soon=upcoming(+now,9);
+  const nf=soon.find(e=>e.key==='full'),nn=soon.find(e=>e.key==='new');
+  const week=Array.from({length:7},(_,i)=>{const d=new Date(now.getTime()+i*864e5);return `<div>${moonSVG(moonAt(d).p,11)}<small>${i?d.toLocaleDateString('en-GB',{weekday:'short'}):'Today'}</small></div>`}).join('');
+  const mine=spellsFor(ph.g),c=remindCfg(),far=upcoming(startOfToday(),12);
+  const rems=c.keys.map(k=>far.find(e=>e.key===k)).filter(Boolean).sort((a,b)=>a.t-b.t);
+  const crAll=S.reminders.map(r=>({r,o:nextOcc(r)})).filter(x=>x.o).sort((a,b)=>a.o-b.o),crs=crAll.filter(x=>daysTo(x.o)<=(x.r.lead??7)),cap=w=>w[0].toUpperCase()+w.slice(1);
+  const latest=[...S.records].sort((a,b)=>b.updated-a.updated).slice(0,3);
+  $('#main').innerHTML=`
+   <div class="today-head"><div class="stars">${star.repeat(5)}</div><h1>${now.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</h1></div>
+   <div class="remwrap mine"><div class="row" style="justify-content:space-between"><span class="lab">My reminders</span><span class="row" style="gap:16px"><button class="link" data-cr="add">Add reminder</button>${S.reminders.length?`<button class="link" data-cr="all">All reminders (${S.reminders.length})</button>`:''}</span></div>
+     ${crs.length?`<div class="rems">${crs.map(({r,o})=>{const n=daysTo(o),sp=S.spells.find(i=>i.id===r.spellId);
+       return `<div class="rem ${n<=1?'soon':''}" data-id="${r.id}">${PH[r.rep]?moonSVG(EP[r.rep],22):`<span class="cstar">${star}</span>`}<div style="min-width:0"><span class="lab">${n<0?'Overdue':cap(whenTxt(n))} · ${dShort(o)}</span><h3>${esc(r.title)}</h3><p>${repText(r)}${r.note?'. '+esc(r.note):''}</p>
+         <div class="links">${sp?`<button class="link" data-spell="${sp.id}">Open spell</button>`:''}<button class="link" data-cr="done">Mark done</button><button class="link" data-cr="edit">Edit</button></div></div></div>`}).join('')}</div>`
+     :`<p class="muted" style="font-style:italic;margin-top:10px">${crAll.length?`Nothing due yet. Next: ${esc(crAll[0].r.title)}, ${whenTxt(daysTo(crAll[0].o))} (${dShort(crAll[0].o)}).`:'No reminders set. Add one for anything you repeat, such as a spell at the start of every month.'}</p>`}</div>
+   <div class="remwrap"><span class="lab">Moon reminders</span>${rems.length?`<div class="rems">${rems.map(e=>{const p=PH[e.key],n=spellsFor(p.g).length,w=whenTxt(daysTo(e.t));
+     return `<div class="rem ${daysTo(e.t)<=c.lead?'soon':''}">${moonSVG(EP[e.key],22)}<div style="min-width:0"><span class="lab">${w[0].toUpperCase()+w.slice(1)} · ${evDate(e)}</span><h3>${p.n}</h3><p>${p.h}: ${p.good.slice(0,2).join(', ').toLowerCase()}.</p>${n?`<button class="link" data-phase="${p.g}">${n} in your grimoire</button>`:''}</div></div>`}).join('')}</div>`
+     :`<p class="muted" style="font-style:italic;margin-top:10px">No reminders are switched on. Choose phases under the lunar calendar below.</p>`}</div>
+   <div class="dash">
+    <section><span class="lab">The moon tonight</span>
+      <div class="moon-main">${moonSVG(m.p,58)}<div><h2>${ph.n}</h2>
+        <div class="moon-facts" style="margin-top:10px"><span class="muted">Illumination</span><span>${Math.round(m.illum*100)}%</span>
+        <span class="muted">Moon age</span><span>${m.age.toFixed(1)} days</span>
+        <span class="muted">Next full</span><span>${evDate(nf)}</span>
+        <span class="muted">Next new</span><span>${evDate(nn)}</span></div></div></div>
+      <div class="week">${week}</div>
+    </section>
+    <section><span class="lab">Tonight's working</span>
+      <h2>${ph.h}</h2><p>${ph.p}</p>
+      <ul class="guide">${ph.good.map(g=>`<li>${star}<span>${g}</span></li>`).join('')}</ul>
+      <div class="mine"><span class="lab">From your grimoire</span>
+        ${mine.length?`<div class="row">${mine.slice(0,6).map(s=>`<button class="link" data-spell="${s.id}">${esc(s.title||'Untitled')}</button>`).join('')}</div>`
+          :`<p class="muted" style="font-style:italic;font-size:15.5px">Nothing is marked for the ${GROUPS[ph.g].toLowerCase()} yet. Set “Best moon” on an entry and it will be suggested here.</p>`}</div>
+    </section>
+   </div>
+   <div class="recent"><span class="lab">Lunar calendar</span><h2>Coming phases</h2>
+     <div class="entries">${up.map(e=>{const p=PH[e.key],n=spellsFor(p.g).length;return `<div class="entry"><div class="d">${evDate(e)}</div>
+       <div style="min-width:0"><div class="t still">${p.n}</div><div class="s">${p.h}: ${p.good.slice(0,3).join(', ').toLowerCase()}.</div></div>
+       <div class="acts"><span class="muted" style="font-size:15px;font-style:italic">${whenTxt(daysTo(e.t))}</span>${n?`<button class="link" data-phase="${p.g}">${n} in grimoire</button>`:''}</div></div>`}).join('')}</div>
+     <div class="remset" id="remset"><span class="lab">Remind me before</span>
+       ${['new','fq','full','lq','dark'].map(k=>`<label class="check"><input type="checkbox" id="rm-${k}" data-k="${k}" ${c.keys.includes(k)?'checked':''}> ${PH[k].n}</label>`).join('')}
+       <select id="rm-lead" aria-label="How far ahead to remind">${[[0,'On the day'],[1,'1 day ahead'],[2,'2 days ahead'],[3,'3 days ahead'],[5,'5 days ahead'],[7,'7 days ahead']].map(([v,l])=>`<option value="${v}" ${+c.lead===v?'selected':''}>${l}</option>`).join('')}</select>
+     </div>
+     <p class="muted" style="font-size:15px;font-style:italic;margin-top:10px">The phases ticked here show as reminders at the top of this page. Once one is within the lead time it is highlighted, and it also appears in the bar under the menu on every page.</p>
+   </div>
+   ${latest.length?`<div class="recent"><span class="lab">Records</span><h2>Latest workings</h2><div class="entries ${latest.some(hasImg)?'pics':''}" id="latest">${latest.map(r=>entryHTML('records',r,latest.some(hasImg))).join('')}</div></div>`:''}`;
+  $('#main').onclick=e=>{const s=e.target.closest('[data-spell]'),p=e.target.closest('[data-phase]'),cr=e.target.closest('[data-cr]');
+    if(cr){const r=S.reminders.find(i=>i.id===cr.closest('[data-id]')?.dataset.id),a=cr.dataset.cr;
+      if(a==='add')crForm(crBlank());if(a==='all')crList();if(a==='edit'&&r)crForm(r);
+      if(a==='done'&&r){const o=nextOcc(r),t=dayStart(new Date());r.done=iso(o&&o>t?o:t);r.updated=Date.now();idb.put('reminders',r).then(()=>{renderToday();toast('Marked done')})}}
+    if(s)openPanel(s.dataset.spell);
+    if(p){Object.assign(filt.spells,{q:'',type:'',cat:'',phase:p.dataset.phase});go('spells')}};
+  $('#remset').onchange=async e=>{const id=e.target.id;await setSetting('remind',{...remindCfg(),keys:$$('#remset input:checked').map(i=>i.dataset.k),lead:+$('#rm-lead').value,dismissed:''});renderToday();drawRemind();$('#'+id)?.focus()};
+  if($('#latest')){bindEntries($('#latest'),'records',renderToday);hydrate($('#latest'))}
+}
+
+/* ================= lists ================= */
+const L={
+  spells:{h:'Grimoire',add:'New entry',ph:'Title, ingredient, words…',empty:'Nothing written yet. Add the spells and rituals you use most, then sort them by type, category and moon phase.'},
+  records:{h:'Records',add:'New record',ph:'Working, outcome, date…',empty:'No workings recorded yet. Start a record to log what you cast and what came of it.'},
+  oracles:{h:'Fortune Telling',add:'New entry',ph:'Deity, question, reply…',empty:'No conversations recorded yet. Add an entry when you ask and receive a reply.'}
+};
+const match={
+  spells:(s,f)=>(!f.type||s.type===f.type)&&(!f.phase||s.phase===f.phase)&&(!f.cat||(s.cats||[]).includes(f.cat)),
+  records:(r,f)=>(!f.status||(r.status||'pending')===f.status)&&(!f.spell||(f.spell==='custom'?!r.spellId:r.spellId===f.spell)),
+  oracles:(o,f)=>(!f.deity||o.deity===f.deity)&&(!f.method||o.method===f.method)
+};
+const fileNames=x=>(x.files||[]).map(f=>f.name);
+const text={
+  spells:s=>[s.title,s.type,...(s.cats||[]),GROUPS[s.phase],s.intention,s.materials,s.steps,s.words,s.notes,s.link,...fileNames(s)],
+  records:r=>[r.title,r.date,fmtDate(r.date),STATUS[r.status||'pending'],r.intention,r.working,r.outcome,...fileNames(r)],
+  oracles:o=>[o.deity,o.method,o.date,fmtDate(o.date),o.question,o.reply,o.interpretation,...fileNames(o)]
+};
+const byDate=(a,b)=>(b.date||'').localeCompare(a.date||'')||b.updated-a.updated;
+const order={spells:(a,b)=>(a.title||'').localeCompare(b.title||''),records:byDate,oracles:byDate};
+const segHTML=(f,cur,opts)=>`<div class="seg">${opts.map(([v,l])=>`<button data-f="${f}" data-v="${esc(v)}" aria-pressed="${cur===v}">${esc(l)}</button>`).join('')}</div>`;
+const chipHTML=(f,cur,list)=>list.length?`<div class="chips">${list.map(v=>`<button class="chip" data-f="${f}" data-v="${esc(cur===v?'':v)}" aria-pressed="${cur===v}">${esc(v)}</button>`).join('')}</div>`:'';
+const optHTML=(cur,opts)=>opts.map(([v,l])=>`<option value="${esc(v)}" ${cur===v?'selected':''}>${esc(l)}</option>`).join('');
+function filterHTML(k){const f=filt[k];
+  if(k==='spells'){if(!S.spells.length)return '';
+    return segHTML('type',f.type,[['','All'],...uniq(S.spells.map(s=>s.type)).map(t=>[t,t])])
+      +`<select data-f="phase" id="fl-phase" aria-label="Filter by moon phase">${optHTML(f.phase,[['','Every moon phase'],...Object.entries(GROUPS)])}</select>`
+      +chipHTML('cat',f.cat,uniq(S.spells.flatMap(s=>s.cats||[])))}
+  if(k==='records'){if(!S.records.length)return '';const ids=new Set(S.records.map(r=>r.spellId).filter(Boolean));
+    return segHTML('status',f.status,[['','All'],...Object.entries(STATUS)])
+      +`<select data-f="spell" id="fl-spell" aria-label="Filter by working">${optHTML(f.spell,[['','Every working'],['custom','Custom workings'],...S.spells.filter(s=>ids.has(s.id)).map(s=>[s.id,s.title||'Untitled'])])}</select>`}
+  if(!S.oracles.length)return '';const ms=uniq(S.oracles.map(o=>o.method));
+  return chipHTML('deity',f.deity,uniq(S.oracles.map(o=>o.deity)))+(ms.length?`<select data-f="method" id="fl-method" aria-label="Filter by method">${optHTML(f.method,[['','Every method'],...ms.map(m=>[m,m])])}</select>`:'')}
+const hasImg=x=>(x.files||[]).some(isImg);
+function entryHTML(k,x,pics){
+  const snip=s=>s?`<div class="s clamp2">${esc(s)}</div>`:'',nf=(x.files||[]).length;
+  let d,t,s,acts='';
+  if(k==='spells'){
+    d=`<span class="lab">${esc(x.type||'Spell')}</span>${x.phase&&x.phase!=='any'?`<span class="mrow">${moonSVG(GP[x.phase],7)}${GROUPS[x.phase]}</span>`:''}`;
+    t=esc(x.title||'Untitled')+(x.example?'<span class="tag off">Example</span>':'');
+    s=snip(x.intention)+((x.cats||[]).length?`<div class="s" style="margin-top:6px">${x.cats.map(c=>`<span class="tag" style="margin:0 6px 0 0">${esc(c)}</span>`).join('')}</div>`:'');
+    acts=`${linkA(x.link)}<button class="link" data-a="rec">Record a working</button><button class="link" data-a="dup">Duplicate</button>`}
+  else{const m=dateMoon(x.date);
+    d=fmtDate(x.date)+(m?`<span class="mrow">${moonSVG(m.p,7)}${PH[m.key].n}</span>`:'');
+    if(k==='records'){const st=x.status||'pending';t=esc(x.title||'Untitled working')+`<span class="tag ${st==='worked'?'on':st==='none'?'off':''}">${STATUS[st]}</span>`;s=snip(x.outcome||x.intention)}
+    else{t=esc(x.deity||'Unnamed')+(x.method?`<span class="tag">${esc(x.method)}</span>`:'');s=snip(x.reply||x.question)}
+    }
+  if(nf)s+=`<div class="s" style="margin-top:4px;font-style:italic">${plural(nf,'attachment')}</div>`;
+  const im=(x.files||[]).find(isImg);
+  return `<div class="entry" data-id="${x.id}"><div class="d">${d}</div>${pics?`<div class="tcell">${im?`<div class="face thumb" data-a="open"><img alt="" data-f="${im.id}"></div>`:''}</div>`:''}<div style="min-width:0"><div class="t" data-a="open">${t}</div>${s}</div>
+   <div class="acts"><button class="link" data-a="open">Open</button>${acts}<button class="link warn" data-a="del">Delete</button></div></div>`}
+function bindEntries(root,k,redraw){root.onclick=async e=>{const b=e.target.closest('[data-a]');if(!b)return;const id=b.closest('.entry').dataset.id,a=b.dataset.a,x=S[k].find(i=>i.id===id);if(!x)return;
+  if(a==='open')openItem(k,id);
+  if(a==='rec')newItem('records',{spellId:x.id,title:x.title,intention:x.intention||''});
+  if(a==='dup'){const n={...JSON.parse(JSON.stringify(x)),id:uid(),title:(x.title||'Untitled')+' (copy)',created:Date.now(),updated:Date.now()};delete n.example;n.files=[];for(const f of x.files||[]){const fid=uid();try{await files.write(fid,await files.read(f.id));n.files.push({...f,id:fid})}catch{}}await idb.put(k,n);S[k].push(n);redraw();toast('Entry duplicated')}
+  if(a==='del')b.outerHTML=`<span class="row" style="gap:12px"><button class="link warn" data-a="del2">Confirm delete</button><button class="link" data-a="keep">Keep</button></span>`;
+  if(a==='del2'){await delItem(k,id);redraw();toast('Deleted')}
+  if(a==='keep')redraw()}}
+function renderList(k){const c=L[k],f=filt[k],ex=k==='spells'&&S.spells.some(s=>s.example);
+  $('#main').onclick=null;
+  $('#main').innerHTML=`${ex?`<p class="hintbar"><span>The entries tagged Example are there to show how the page works.</span><button class="link" id="rmex">Remove examples</button></p>`:''}
+   <div class="list-head"><h1>${c.h}</h1><label class="search"><span class="lab">Search</span><input id="q" type="search" placeholder="${c.ph}" value="${esc(f.q)}"></label><button class="btn" id="add">${c.add}</button></div>
+   <div class="filters" id="filters"></div><div id="ents"></div>`;
+  const drawF=()=>{$('#filters').innerHTML=filterHTML(k)};
+  const drawE=()=>{const terms=f.q.toLowerCase().split(/\s+/).filter(Boolean);
+    const items=S[k].filter(x=>match[k](x,f)&&(!terms.length||(t=>terms.every(w=>t.includes(w)))(text[k](x).join(' ').toLowerCase()))).sort(order[k]);
+    const pics=items.some(hasImg);
+    $('#ents').innerHTML=items.length?`<div class="entries ${pics?'pics':''}">${items.map(x=>entryHTML(k,x,pics)).join('')}</div>`:`<p class="empty">${S[k].length?'Nothing matches that search or filter.':c.empty}</p>`;hydrate($('#ents'))};
+  const draw=()=>{drawF();drawE()};draw();
+  $('#q').oninput=e=>{f.q=e.target.value;drawE()};
+  $('#filters').onclick=e=>{const b=e.target.closest('button[data-f]');if(!b)return;f[b.dataset.f]=b.dataset.v;draw()};
+  $('#filters').onchange=e=>{const s=e.target.closest('select[data-f]');if(s){f[s.dataset.f]=s.value;drawE()}};
+  $('#add').onclick=()=>newItem(k);
+  ex&&($('#rmex').onclick=async()=>{for(const s of S.spells.filter(s=>s.example))await delItem('spells',s.id);renderList(k);toast('Examples removed')});
+  bindEntries($('#ents'),k,draw)}
+
+/* ================= entries: create, save, delete ================= */
+const BLANK={
+  spells:()=>({title:'',type:'Spell',cats:[],phase:'any',intention:'',materials:'',steps:'',words:'',notes:'',link:'',files:[]}),
+  records:()=>({date:todayISO(),spellId:'',title:'',status:'pending',intention:'',working:'',outcome:'',files:[]}),
+  oracles:()=>({date:todayISO(),deity:'',method:'',question:'',reply:'',interpretation:'',files:[]})
+};
+function newItem(k,init={}){flushSave();curKind=k;cur={id:uid(),...BLANK[k](),...init,created:Date.now(),updated:Date.now()};curIsNew=true;go('edit')}
+function openItem(k,id){flushSave();const x=S[k].find(i=>i.id===id);if(!x)return;curKind=k;cur=x;curIsNew=false;go('edit')}
+async function delItem(k,id){const i=S[k].findIndex(x=>x.id===id);if(i<0)return;for(const f of S[k][i].files||[])await files.remove(f.id);await idb.del(k,id);S[k].splice(i,1)}
+let saveT;
+function queueSave(){clearTimeout(saveT);$('#saved')&&($('#saved').textContent='Saving…');saveT=setTimeout(doSave,450)}
+async function doSave(){saveT=null;if(!cur)return;const x=cur,k=curKind;x.updated=Date.now();if(curIsNew){curIsNew=false;S[k].push(x)}
+  try{await idb.put(k,x);$('#saved')&&($('#saved').textContent='Saved')}catch{toast('This entry could not be saved in this browser.')}}
+function flushSave(){if(saveT){clearTimeout(saveT);doSave()}}
+
+/* ================= entry page ================= */
+const ED={
+  spells:{back:'Grimoire',tk:'title',tph:'Name this spell or ritual',areas:[['intention','Intention','What this working is for',1],['materials','Ingredients and tools','Herbs, candles, oils, stones, tools…',0],['words','Incantation','The words you speak or write',0],['steps','Method','Step by step, in the order you work',2],['notes','Notes and correspondences','Timing, deities, colours, substitutions, sources',1]]},
+  records:{back:'Records',tk:'title',tph:'Name this working',areas:[['intention','Intention','What you asked for or set out to do',0],['working','The working','How it went on the night: changes you made, signs, how it felt',0],['outcome','Outcome and results','What happened afterwards, and when',2]]},
+  oracles:{back:'Fortune Telling',tk:'deity',tph:'Who did you speak with?',areas:[['question','What I asked','Your question, prayer or offering',0],['reply','The reply','What came back: cards, blocks, signs, words',0],['interpretation','Interpretation','What you take it to mean, and what you will do next',2]]}
+};
+function renderEdit(){const k=curKind,x=cur,c=ED[k];
+  const area=([key,lab,ph,w])=>`<label class="${w?'wide':''}${w===2?' tall':''}"><span class="lab">${lab}</span><textarea id="f-${key}" data-k="${key}" placeholder="${ph}">${esc(x[key]||'')}</textarea></label>`;
+  const dateRow=`<span class="lab">Date</span><div class="row"><input id="f-date" type="date" data-k="date" value="${esc(x.date||'')}" style="width:auto" aria-label="Date"><span class="mrow" id="mread" style="margin:0"></span></div>`;
+  let meta;const ct=k==='spells'&&!TYPES.includes(x.type);
+  if(k==='spells')meta=`<span class="lab">Type</span><div class="row"><select id="f-type" aria-label="Type" style="flex:1 1 160px;width:auto">${optHTML(ct?'__c':x.type,[...TYPES.map(t=>[t,t]),['__c','Custom text…']])}</select><input id="f-typec" data-k="type" placeholder="Type your own" value="${ct?esc(x.type||''):''}" aria-label="Custom type" style="flex:1 1 160px;width:auto" ${ct?'':'hidden'}></div>
+    <span class="lab">Categories</span><div><input id="f-cats" data-k="cats" placeholder="Separate with commas" value="${esc((x.cats||[]).join(', '))}" aria-label="Categories"><div class="chips" id="sug"></div></div>
+    <span class="lab">Best moon</span><select id="f-phase" data-k="phase" aria-label="Best moon phase">${optHTML(x.phase||'any',Object.entries(GROUPS))}</select>
+    <span class="lab">Link</span><div class="row"><input id="f-link" data-k="link" type="url" inputmode="url" placeholder="https://…" value="${esc(x.link||'')}" aria-label="Link" style="flex:1 1 200px;width:auto"><a class="btn ghost" id="f-go" target="_blank" rel="noopener noreferrer" hidden>Open link</a></div>`;
+  else if(k==='records')meta=`${dateRow}
+    <span class="lab">From grimoire</span><div class="row"><select id="f-spell" aria-label="Spell or ritual from your grimoire" style="flex:1 1 200px;width:auto">${optHTML(S.spells.some(s=>s.id===x.spellId)?x.spellId:'',[['','Custom working'],...[...S.spells].sort(order.spells).map(s=>[s.id,s.title||'Untitled'])])}</select><button class="link" id="f-view" ${x.spellId?'':'hidden'}>View spell</button></div>
+    <span class="lab">Result</span><div>${segHTML('status',x.status||'pending',Object.entries(STATUS))}</div>`;
+  else meta=`${dateRow}
+    <span class="lab">Method</span><input id="f-method" data-k="method" list="dl-method" placeholder="Tarot, pendulum, moon blocks…" value="${esc(x.method||'')}" aria-label="Method">
+    <datalist id="dl-method">${uniq([...METHODS,...S.oracles.map(o=>o.method)]).map(m=>`<option value="${esc(m)}">`).join('')}</datalist>
+    <datalist id="dl-deity">${uniq(S.oracles.map(o=>o.deity)).map(m=>`<option value="${esc(m)}">`).join('')}</datalist>`;
+  $('#main').onclick=null;
+  $('#main').innerHTML=`${opfsNote()}<div id="ed">
+    <div class="bar"><button class="link" id="back">Back to ${c.back}</button><span class="saved" id="saved">${curIsNew?'Not saved yet':'Saved'}</span></div>
+    <input class="spread-name" id="f-title" data-k="${c.tk}" placeholder="${c.tph}" value="${esc(x[c.tk]||'')}" aria-label="${c.tph}" ${k==='oracles'?'list="dl-deity"':''}>
+    <div class="meta">${meta}</div>
+    <div class="fields">${c.areas.map(area).join('')}</div>
+    <div class="drop" id="drop"><span class="lab">Photos and documents</span><h3>Drop files here</h3><p class="muted">${k==='spells'?'Photos of the setup, sigils, scanned pages, PDFs. The first photo becomes this entry’s thumbnail.':'Altar photos, spreads, receipts, scans, PDFs. They are kept with this entry.'}</p><label class="btn ghost file">Choose files<input type="file" id="f-files" multiple ${files.ok?'':'disabled'}></label></div><p class="muted ahint" id="ahint" hidden>Drag photos to rearrange them, or use the arrows. The first photo is the cover shown in the list.</p><div class="aimg" id="aimg"></div><div class="adoc" id="adoc"></div>
+    <div class="foot"><button class="link warn" id="del">Delete</button>${k==='spells'?'<button class="btn ghost" id="remi">Set a reminder</button><button class="btn ghost" id="rec">Record a working</button>':''}<button class="btn" id="done">Done</button></div></div>`;
+  const ed=$('#ed');
+  ed.oninput=e=>{const key=e.target.dataset.k;if(!key)return;if(cur.example)delete cur.example;
+    cur[key]=key==='cats'?uniq(e.target.value.split(',').map(s=>s.trim())):e.target.value;
+    if(key==='date')drawMoonRead();if(key==='cats')drawSug();if(key==='link')drawLink();queueSave()};
+  $('#back').onclick=$('#done').onclick=()=>go(k);
+  $('#del').onclick=async e=>{if(e.target.dataset.sure){clearTimeout(saveT);saveT=null;if(!curIsNew)await delItem(k,cur.id);else for(const f of cur.files||[])await files.remove(f.id);cur=null;go(k);toast('Deleted')}else{e.target.dataset.sure=1;e.target.textContent='Confirm delete'}};
+  if(k==='spells'){drawSug();drawLink();
+    $('#f-type').onchange=e=>{const c=e.target.value==='__c',i=$('#f-typec');i.hidden=!c;cur.type=c?i.value:e.target.value;if(cur.example)delete cur.example;c&&i.focus();queueSave()};
+    $('#sug').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;cur.cats=uniq([...(cur.cats||[]),b.dataset.c]);$('#f-cats').value=cur.cats.join(', ');if(cur.example)delete cur.example;drawSug();queueSave()};
+    $('#remi').onclick=()=>{flushSave();crForm(crBlank({spellId:cur.id,title:cur.title||''}))};
+    $('#rec').onclick=()=>{const s=cur;newItem('records',{spellId:s.id,title:s.title,intention:s.intention||''})}}
+  drawMoonRead();drawAtts();
+  if(k==='records'){
+    $('#f-spell').onchange=e=>{const s=S.spells.find(i=>i.id===e.target.value);cur.spellId=s?s.id:'';$('#f-view').hidden=!s;
+      if(s){cur.title=s.title;$('#f-title').value=s.title||'';if(!cur.intention){cur.intention=s.intention||'';$('#f-intention').value=cur.intention}}queueSave()};
+    $('#f-view').onclick=()=>openPanel(cur.spellId);
+    $('.meta .seg').onclick=e=>{const b=e.target.closest('button');if(!b)return;cur.status=b.dataset.v;$$('.meta .seg button').forEach(i=>i.setAttribute('aria-pressed',String(i===b)));queueSave()}}
+  const dz=$('#drop');
+  dz.ondragover=e=>{e.preventDefault();[...e.dataTransfer.types].includes('Files')&&dz.classList.add('over')};dz.ondragleave=()=>dz.classList.remove('over');
+  dz.ondrop=e=>{e.preventDefault();dz.classList.remove('over');addFiles(e.dataTransfer.files)};
+  $('#f-files').onchange=e=>{addFiles(e.target.files).then(()=>e.target.value='')};
+  const onAtt=async e=>{const b=e.target.closest('[data-a]');if(!b)return;const id=b.closest('[data-id]').dataset.id,f=cur.files.find(i=>i.id===id);if(!f)return;const a=b.dataset.a;
+    if(a==='view')viewImage(f);
+    if(a==='save')saveCopy(f);
+    if(a==='left')movePhoto(id,-1);
+    if(a==='right')movePhoto(id,1);
+    if(a==='rm'){b.dataset.a='rm2';b.textContent='Confirm remove';return}
+    if(a==='rm2'){await files.remove(id);cur.files=cur.files.filter(i=>i.id!==id);drawAtts();clearTimeout(saveT);await doSave()}};
+  $('#aimg').onclick=$('#adoc').onclick=onAtt;
+  const ai=$('#aimg');let dragId=null;
+  ai.ondragstart=e=>{const t=e.target.closest('.att');if(!t)return;dragId=t.dataset.id;e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',dragId);t.classList.add('dragging')};
+  ai.ondragend=()=>{dragId=null;$$('.att',ai).forEach(t=>t.classList.remove('dragging','over'))};
+  ai.ondragover=e=>{if(!dragId)return;e.preventDefault();const t=e.target.closest('.att');$$('.att.over',ai).forEach(x=>x!==t&&x.classList.remove('over'));t&&t.dataset.id!==dragId&&t.classList.add('over')};
+  ai.ondrop=e=>{if(!dragId)return;e.preventDefault();const t=e.target.closest('.att'),from=dragId;dragId=null;t&&t.dataset.id!==from&&movePhoto(from,t.dataset.id)};
+  $('#aimg').onkeydown=e=>{if(e.key==='Enter'&&e.target.matches('.face'))viewImage(cur.files.find(i=>i.id===e.target.closest('[data-id]').dataset.id))};
+}
+function drawMoonRead(){const el=$('#mread');if(!el)return;const m=dateMoon(cur.date);el.innerHTML=m?`${moonSVG(m.p,8)}${PH[m.key].n} · ${Math.round(m.illum*100)}% lit`:''}
+function drawSug(){const have=new Set(cur.cats||[]);$('#sug').innerHTML=uniq([...CATS,...S.spells.flatMap(s=>s.cats||[])]).filter(c=>!have.has(c)).map(c=>`<button class="chip" data-c="${esc(c)}">+ ${esc(c)}</button>`).join('')}
+
+const linkURL=v=>{v=(v||'').trim();if(!v)return '';if(!/^[a-z][a-z0-9+.-]*:/i.test(v))v='https://'+v;try{const u=new URL(v);return /^https?:$/.test(u.protocol)?u.href:''}catch{return ''}};
+const linkA=v=>{const u=linkURL(v);return u?`<a class="link" href="${esc(u)}" target="_blank" rel="noopener noreferrer">Open link</a>`:''};
+function drawLink(){const a=$('#f-go'),u=linkURL(cur.link);a.hidden=!u;u?a.href=u:a.removeAttribute('href')}
+
+/* ================= attachments ================= */
+const isImg=f=>(f.type||'').startsWith('image/');
+function drawAtts(){const fs=cur.files||[];
+  $('#ahint').hidden=fs.filter(isImg).length<2;
+  $('#aimg').innerHTML=fs.filter(isImg).map((f,i,a)=>`<figure class="att" data-id="${f.id}" draggable="true"><div class="face" data-a="view" role="button" tabindex="0" aria-label="View ${esc(f.name)}">${i===0&&a.length>1?'<span class="covertag">Cover</span>':''}<img alt="" data-f="${f.id}" draggable="false"></div><figcaption>${esc(f.name)}</figcaption><div class="nctl">${a.length>1?`<button class="link" data-a="left" aria-label="Move earlier" title="Move earlier" ${i?'':'disabled'}>←</button><button class="link" data-a="right" aria-label="Move later" title="Move later" ${i<a.length-1?'':'disabled'}>→</button>`:''}<button class="link" data-a="save">Save a copy</button><button class="link warn" data-a="rm">Remove</button></div></figure>`).join('');
+  $('#adoc').innerHTML=fs.filter(f=>!isImg(f)).map(f=>`<div class="doc" data-id="${f.id}"><span class="tag">${esc((f.name.split('.').pop()||'file').slice(0,5))}</span><span class="nm">${esc(f.name)}<small>${fmtSize(f.size||0)}</small></span><div class="nctl"><button class="link" data-a="save">Save a copy</button><button class="link warn" data-a="rm">Remove</button></div></div>`).join('');
+  hydrate($('#aimg'))}
+function movePhoto(id,to){const imgs=cur.files.filter(isImg),docs=cur.files.filter(f=>!isImg(f)),i=imgs.findIndex(f=>f.id===id),j=typeof to==='number'?i+to:imgs.findIndex(f=>f.id===to);
+  if(i<0||j<0||j>=imgs.length||i===j)return;imgs.splice(j,0,imgs.splice(i,1)[0]);cur.files=[...imgs,...docs];drawAtts();clearTimeout(saveT);doSave()}
+async function addFiles(list){if(!files.ok){toast('Files cannot be stored in this browser view.');return}
+  let n=0;for(const f of [...list]){const id=uid();try{await files.write(id,f)}catch{toast('This browser could not save '+f.name+'.');break}
+    (cur.files=cur.files||[]).push({id,name:f.name,type:f.type||'',size:f.size});n++}
+  if(n){drawAtts();clearTimeout(saveT);await doSave();toast(n===1?'File attached':n+' files attached')}}
+async function saveCopy(f){try{const r=await saveBlob(f.name,await files.read(f.id));toast(r==='saved'?'Copy saved':r==='cancelled'?'Save cancelled':'That file could not be saved from this view.')}catch{toast('That file is missing from this browser.')}}
+async function viewImage(f){if(!f)return;const d=$('#dlg'),u=await files.url(f.id);
+  d.innerHTML=`<div class="dlg"><div class="dlg-head"><h2>${esc(f.name)}</h2><button class="link" data-a="save">Save a copy</button><button class="link" data-a="x">Close</button></div>${u?`<img src="${u}" alt="${esc(f.name)}">`:'<p class="empty">This photo is missing from this browser.</p>'}</div>`;
+  d.onclick=e=>{const a=e.target.dataset.a;if(a==='x'||e.target===d)d.close();if(a==='save')saveCopy(f)};d.showModal()}
+
+/* ================= spell panel ================= */
+function openPanel(id){const s=S.spells.find(x=>x.id===id);if(!s)return;const p=$('#panel'),ph=s.phase&&s.phase!=='any';
+  const sec=(l,v)=>v?`<div class="mean"><span class="lab">${l}</span><p>${esc(v)}</p></div>`:'';
+  const body=sec('Intention',s.intention)+sec('Ingredients and tools',s.materials)+sec('Method',s.steps)+sec('Incantation',s.words)+sec('Notes and correspondences',s.notes);
+  p.innerHTML=`<div class="phead"><button class="link x" data-a="x">Close</button>${ph?moonSVG(GP[s.phase],34):`<div class="stars">${star.repeat(3)}</div>`}
+     <span class="lab">${esc(s.type||'Spell')}${ph?' · '+GROUPS[s.phase]:''}</span><h2>${esc(s.title||'Untitled')}</h2></div>
+   <div class="pbody">${body||'<p class="muted" style="font-style:italic">Nothing written in this entry yet.</p>'}
+     <div class="row" style="margin-top:6px">${view==='edit'?'':'<button class="btn" data-a="rec">Record a working</button>'}<button class="link" data-a="open">Open entry</button>${linkA(s.link)}</div></div>`;
+  p.onclick=e=>{const a=e.target.dataset.a;if(a==='x')closePanel();if(a==='open')openItem('spells',id);if(a==='rec')newItem('records',{spellId:s.id,title:s.title,intention:s.intention||''})};
+  p.classList.add('open')}
+function closePanel(){$('#panel').classList.remove('open')}
+addEventListener('keydown',e=>{if(e.key==='Escape')closePanel()});
+
+/* ================= ingredient index ================= */
+let ixT,ixQ='';const ixDirty=new Set(),ruDirty=new Set();
+function flushIndex(){clearTimeout(ixT);const d=[...ixDirty];ixDirty.clear();d.forEach(x=>idb.put('index',x).catch(()=>toast('That row could not be saved in this browser.')));
+  const r=[...ruDirty];ruDirty.clear();r.forEach(x=>idb.put('runes',x).catch(()=>toast('That rune could not be saved in this browser.')))}
+const IXCATS=['Candles','Herbs','Flowers','Crystals','Oils','Incense','Resins','Colours','Tools'];
+let ixCat='';
+function renderIndex(){$('#main').onclick=null;
+  S.index.filter(x=>!x.name&&!x.means&&!x.uses).forEach(x=>idb.del('index',x.id));S.index=S.index.filter(x=>x.name||x.means||x.uses);
+  $('#main').innerHTML=`<div class="list-head"><h1>Index</h1><label class="search"><span class="lab">Search</span><input id="q" type="search" placeholder="Item, meaning, use…" value="${esc(ixQ)}"></label><button class="btn" id="add">Add item</button></div><div class="filters" id="filters"></div><div id="ix"></div>`;
+  const usedIn=n=>{n=(n||'').trim().toLowerCase();return n.length>1?S.spells.filter(s=>(s.materials||'').toLowerCase().includes(n)).length:0};
+  const fit=t=>{t.style.height='auto';t.style.height=t.scrollHeight+'px'};
+  const find=el=>S.index.find(i=>i.id===el.closest('.ixe')?.dataset.id);
+  const draw=()=>{const used=uniq(S.index.map(x=>x.cat)),cats=uniq([...IXCATS,...used]);if(ixCat&&!used.includes(ixCat))ixCat='';
+    $('#filters').innerHTML=chipHTML('cat',ixCat,used);
+    const terms=ixQ.toLowerCase().split(/\s+/).filter(Boolean);
+    const items=S.index.filter(x=>(!ixCat||x.cat===ixCat)&&(t=>terms.every(w=>t.includes(w)))([x.name,x.cat,x.means,x.uses].join(' ').toLowerCase())).sort((a,b)=>(a.name||'').localeCompare(b.name||''));
+    $('#ix').innerHTML=items.length?`${ixCat?`<h2 class="ixg">${star}<span>${esc(ixCat)}</span><small>${items.length}</small></h2>`:''}
+      <div class="ixhead"><span class="lab">Item</span><span class="lab">Represents</span><span class="lab">Used for</span></div>${items.map(x=>{const n=usedIn(x.name);
+      return `<article class="ixe" data-id="${x.id}">
+        <div class="ixitem"><input class="ixname" id="ix-n-${x.id}" data-k="name" placeholder="Item name" value="${esc(x.name)}" aria-label="Item name">
+          <div class="row" style="gap:6px 16px"><select class="ixcat" id="ix-c-${x.id}" aria-label="Category">${optHTML(x.cat||'',[['','No category'],...cats.map(v=>[v,v]),['__c','Custom text…']])}</select><button class="link warn" data-a="del">Delete</button></div>
+          <div class="ixlinks">${n?`<button class="link" data-a="used">In ${n===1?'1 grimoire entry':n+' grimoire entries'}</button>`:''}</div></div>
+        <div class="ixcol"><span class="lab ixl">Represents</span><textarea class="bare" rows="1" id="ix-m-${x.id}" data-k="means" placeholder="What it stands for" aria-label="Represents">${esc(x.means)}</textarea></div>
+        <div class="ixcol"><span class="lab ixl">Used for</span><textarea class="bare" rows="1" id="ix-u-${x.id}" data-k="uses" placeholder="What you use it for" aria-label="Used for">${esc(x.uses)}</textarea></div></article>`}).join('')}`
+      :`<p class="empty">${S.index.length?'Nothing in the index matches that search or category.':'The index is empty. Add each candle, herb, flower, stone or oil you work with, what it represents and what you use it for.'}</p>`;
+    $$('#ix textarea').forEach(fit)};
+  draw();document.fonts?.ready?.then(()=>$$('#ix textarea').forEach(fit));
+  $('#q').oninput=e=>{ixQ=e.target.value;draw()};
+  $('#filters').onclick=e=>{const b=e.target.closest('button[data-f]');if(!b)return;ixCat=b.dataset.v;draw()};
+  $('#add').onclick=()=>{ixQ='';$('#q').value='';const x={id:uid(),name:'',means:'',uses:'',cat:ixCat,created:Date.now(),updated:Date.now()};S.index.push(x);draw();$('#ix-n-'+x.id).focus()};
+  $('#ix').oninput=e=>{const k=e.target.dataset.k;if(!k)return;const x=find(e.target);if(!x)return;x[k]=e.target.value;x.updated=Date.now();ixDirty.add(x);clearTimeout(ixT);ixT=setTimeout(flushIndex,400);e.target.matches('textarea')&&fit(e.target)};
+  $('#ix').onchange=e=>{const t=e.target;if(!t.matches('.ixcat'))return;const x=find(t);if(!x)return;
+    if(t.value==='__c'){t.outerHTML=`<input class="ixcat" id="ix-c-${x.id}" placeholder="Type a category" aria-label="Custom category">`;$('#ix-c-'+x.id).focus();return}
+    x.cat=t.value.trim();x.updated=Date.now();ixDirty.add(x);flushIndex();draw()};
+  $('#ix').onclick=async e=>{const b=e.target.closest('[data-a]');if(!b)return;const x=find(b),a=b.dataset.a;if(!x)return;
+    if(a==='used'){Object.assign(filt.spells,{q:x.name.trim(),type:'',cat:'',phase:''});go('spells')}
+    if(a==='del'){b.dataset.a='del2';b.textContent='Confirm delete';return}
+    if(a==='del2'){ixDirty.delete(x);await idb.del('index',x.id);S.index=S.index.filter(i=>i.id!==x.id);draw();toast('Deleted')}}}
+
+/* ================= runes: reference index + personal collection ================= */
+let ruQ='';
+function renderRunes(){$('#main').onclick=null;
+  $('#main').innerHTML=`${opfsNote()}<div class="list-head"><h1>Runes</h1><label class="search"><span class="lab">Search</span><input id="q" type="search" placeholder="Name, meaning, use…" value="${esc(ruQ)}"></label></div>
+   <div id="ru">
+   <section class="rsec"><div class="rhead"><div><span class="lab">Reference</span><h2>Rune index</h2></div><button class="btn" id="ru-draw-idx">Draw a rune</button></div>
+     <div class="rgrid" id="ru-idx"></div></section>
+   <section class="rsec"><div class="rhead"><div><span class="lab">Personal collection</span><h2>My runes and sigils</h2></div><div class="row"><label class="btn ghost file">Upload sigils<input type="file" id="ru-up2" accept="image/*" multiple ${files.ok?'':'disabled'}></label><button class="btn" id="ru-draw">Draw a rune or sigil</button></div></div>
+     <div class="drop slim" id="ru-drop2"><p class="muted">Drop PNGs or other images of your own runes and sigils here, from any drawing program.</p></div>
+     <div class="rgrid" id="ru-own"></div></section></div>`;
+  const fit=t=>{t.style.height='auto';t.style.height=t.scrollHeight+'px'};
+  const find=el=>S.runes.find(i=>i.id===el.closest('.rune')?.dataset.id);
+  const tile=x=>{const f=(x.files||[])[0];return `<article class="rune" data-id="${x.id}"><div class="face rface" data-a="open" title="Click to open, drag to reorder" role="button" tabindex="0" aria-label="Open ${esc(x.name||'rune')}"><img alt="" data-f="${f?f.id:''}" draggable="false"></div>
+    <input class="ixname" id="ru-n-${x.id}" data-k="name" placeholder="Name" value="${esc(x.name||'')}" aria-label="Name">
+    <textarea class="bare" rows="1" id="ru-u-${x.id}" data-k="uses" placeholder="Meaning and uses" aria-label="Meaning and uses">${esc(x.uses||'')}</textarea>
+    ${x.src==='drawn'||x.src==='own'?'<div class="nctl"><button class="link" data-a="save">Save a copy</button></div>':''}</article>`};
+  /* saved order: a rune's position in its section, or when it was made if it has never been moved */
+  const by=(a,b)=>(a.order??a.created)-(b.order??b.created);
+  const draw=()=>{const terms=ruQ.toLowerCase().split(/\s+/).filter(Boolean),ok=x=>terms.every(w=>((x.name||'')+' '+(x.uses||'')).toLowerCase().includes(w));
+    const idx=S.runes.filter(x=>(x.src==='index'||x.src==='upload')&&ok(x)).sort(by),own=S.runes.filter(x=>(x.src==='drawn'||x.src==='own')&&ok(x)).sort(by),none='<p class="empty">Nothing here matches that search.</p>';
+    $('#ru-idx').innerHTML=idx.map(tile).join('')||(terms.length?none:'<p class="empty">Your rune index is empty. Draw each rune of the alphabet you work with, then name it and note its uses. Runes drawn here can be imported into the sigil editor.</p>');
+    $('#ru-own').innerHTML=own.map(tile).join('')||(terms.length?none:'<p class="empty">Your own runes and sigils will be kept here once you draw or upload them.</p>');
+    hydrate($('#ru'));$$('#ru textarea').forEach(fit)};
+  draw();document.fonts?.ready?.then(()=>$$('#ru textarea').forEach(fit));
+  const addRunes=async(list,src='upload')=>{if(!files.ok){toast('Files cannot be stored in this browser view.');return}let n=0;
+    for(const f of [...list]){if(!(f.type||'').startsWith('image/'))continue;const fid=uid();try{await files.write(fid,f)}catch{toast('This browser could not save '+f.name+'.');break}
+      const x={id:uid(),src,name:f.name.replace(/\.[^.]+$/,''),uses:'',files:[{id:fid,name:f.name,type:f.type,size:f.size}],created:Date.now()+n,updated:Date.now()};await idb.put('runes',x);S.runes.push(x);n++}
+    if(n){draw();toast(n===1?'Rune added':n+' runes added')}else toast('Only image files can go in the rune index.')};
+  [['#ru-drop2','own']].forEach(([sel,src])=>{const dz=$(sel);
+    dz.ondragover=e=>{e.preventDefault();[...e.dataTransfer.types].includes('Files')&&dz.classList.add('over')};dz.ondragleave=()=>dz.classList.remove('over');
+    dz.ondrop=e=>{e.preventDefault();dz.classList.remove('over');e.dataTransfer.files.length&&addRunes(e.dataTransfer.files,src)}});
+  $('#ru-up2').onchange=e=>{addRunes(e.target.files,'own').then(()=>e.target.value='')};
+  $('#ru-draw').onclick=()=>openDraw(null,draw,'drawn');$('#ru-draw-idx').onclick=()=>openDraw(null,draw,'index');
+  $('#q').oninput=e=>{ruQ=e.target.value;draw()};
+  $('#ru').oninput=e=>{const k=e.target.dataset.k;if(!k)return;const x=find(e.target);if(!x)return;x[k]=e.target.value;x.updated=Date.now();ruDirty.add(x);clearTimeout(ixT);ixT=setTimeout(flushIndex,400);e.target.matches('textarea')&&fit(e.target)};
+  $('#ru').onkeydown=e=>{if(e.key==='Enter'&&e.target.matches('.rface'))e.target.click()};
+  /* drag a thumbnail to a new spot in its section (mouse, pen or finger); a faint gold line shows where it will land */
+  const ru=$('#ru');let drag=null,skipClick=false;
+  const spot=(grid,x,y)=>{let best=null,bd=1e9;for(const t of $$('.rune',grid)){if(t.dataset.id===drag.id)continue;const r=t.getBoundingClientRect(),dd=Math.hypot(x-Math.max(r.left,Math.min(x,r.right)),y-Math.max(r.top,Math.min(y,r.bottom)));if(dd<bd){bd=dd;best=t}}
+    if(!best)return null;const r=best.getBoundingClientRect();return {t:best,after:x>r.left+r.width/2}};
+  ru.onpointerdown=e=>{const f=e.target.closest('.rface');if(!f||e.button)return;const t=f.closest('.rune');try{f.setPointerCapture(e.pointerId)}catch{}
+    drag={id:t.dataset.id,tile:t,grid:t.parentElement,x:e.clientX,y:e.clientY,pid:e.pointerId,on:false}};
+  ru.onpointermove=e=>{if(!drag||e.pointerId!==drag.pid)return;
+    if(!drag.on){if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<6)return;drag.on=true;drag.tile.classList.add('dragging');drag.line=document.createElement('div');drag.line.className='rline';drag.grid.appendChild(drag.line)}
+    e.preventDefault();const g=spot(drag.grid,e.clientX,e.clientY);drag.to=g;if(!g){drag.line.hidden=true;return}
+    const gr=drag.grid.getBoundingClientRect(),r=g.t.getBoundingClientRect(),fr=g.t.querySelector('.rface').getBoundingClientRect();
+    drag.line.hidden=false;drag.line.style.left=((g.after?r.right+16:r.left-16)-gr.left-1)+'px';drag.line.style.top=(fr.top-gr.top)+'px';drag.line.style.height=fr.height+'px'};
+  ru.onpointerup=ru.onpointercancel=async e=>{if(!drag||e.pointerId!==drag.pid)return;const d0=drag;drag=null;if(!d0.on)return;
+    skipClick=true;setTimeout(()=>skipClick=false,0);d0.line.remove();d0.tile.classList.remove('dragging');const g=d0.to;if(!g||e.type==='pointercancel')return;
+    const inIdx=d0.grid.id==='ru-idx',all=S.runes.filter(x=>inIdx?(x.src==='index'||x.src==='upload'):(x.src==='drawn'||x.src==='own')).sort(by),
+      mv=all.find(x=>x.id===d0.id),tg=all.find(x=>x.id===g.t.dataset.id);if(!mv||!tg)return;
+    all.splice(all.indexOf(mv),1);all.splice(all.indexOf(tg)+(g.after?1:0),0,mv);
+    for(const [n,x] of all.entries())if(x.order!==n){x.order=n;await idb.put('runes',x)}
+    draw()};
+  $('#ru').onclick=async e=>{if(skipClick)return;const b=e.target.closest('[data-a]');if(!b)return;const x=find(b),a=b.dataset.a;if(!x)return;const f=(x.files||[])[0];
+    if(a==='open')x.strokes?openDraw(x,draw):viewRune(x,draw);
+    if(a==='save'&&f)saveCopy({...f,name:(x.name||'rune').trim()+(f.name.match(/\.[^.]+$/)||['.png'])[0]});
+    if(a==='del'){b.dataset.a='del2';b.textContent='Confirm delete';return}
+    if(a==='del2'){ruDirty.delete(x);await delItem('runes',x.id);draw();toast('Deleted')}}}
+
+/* Drawing board: strokes are kept as points on a 600 × 600 grid so a saved drawing can be reopened and edited; the picture itself is saved as a transparent PNG.
+   Strokes imported from the rune index share a group id (g) so the Move tool moves them as one piece. */
+/* Uploaded images can't go in the drawing board, so they open as a picture with their own Delete. */
+async function viewRune(x,done){const d=$('#dlg'),f=(x.files||[])[0],own=x.src==='drawn'||x.src==='own',u=await files.url(f?.id);
+  d.innerHTML=`<div class="dlg"><div class="dlg-head"><h2>${esc(x.name||'Untitled')}</h2>${own&&f?'<button class="link" data-a="save">Save a copy</button>':''}<button class="link" data-a="x">Close</button></div>
+   ${u?`<img src="${u}" alt="${esc(x.name||'')}">`:'<p class="empty">This image is missing from this browser.</p>'}
+   <div class="row"><p class="muted" style="font-style:italic;font-size:15px">Uploaded images can't be edited in the drawing board.</p><button class="link warn" data-a="del" style="margin-left:auto">Delete</button></div></div>`;
+  d.onclick=async e=>{const a=e.target.dataset.a;if(a==='x')d.close();if(a==='save'&&f)saveCopy({...f,name:(x.name||'sigil').trim()+(f.name.match(/\.[^.]+$/)||['.png'])[0]});
+    if(a==='del'){e.target.dataset.a='del2';e.target.textContent='Confirm delete';return}
+    if(a==='del2'){ruDirty.delete(x);await delItem('runes',x.id);d.close();done();toast('Deleted')}};
+  d.showModal()}
+/* copied pieces stay available while the page is open, so they can be pasted into another drawing too */
+let runeClip=null;
+const HINT={free:'Draw freely. With smoothing on, a wobbly line straightens or becomes a clean curve, and an end that lands near another line joins it.',
+  line:'Drag from one end to the other. Hold Shift to keep the line at 45° steps.',
+  circle:'Drag to draw an oval. Hold Shift for a perfect circle; hold Alt (Option) to draw out from the centre.',
+  rect:'Drag to draw a rectangle. Hold Shift for a square; hold Alt (Option) to draw out from the centre.',
+  tri:'Drag to draw a triangle. Hold Shift for equal sides; hold Alt (Option) to draw out from the centre.',
+  move:'Click a line, shape or imported rune to select it. Shift-click, drag a box across pieces, or press ⌘A to select several. Drag inside the box to move. Drag a corner or side handle to resize or reshape; hold Shift on a corner to keep proportions. Drag just outside a corner to rotate: it clicks into place every 45°, and Shift keeps it to 45° steps. Arrow keys nudge, Delete removes. ⌘C and ⌘V (Ctrl+C, Ctrl+V) copy and paste.'};
+const TOOLS=[['free','Freehand','<path d="M2 12c3-8 5 2 8-4s3-3 4-4"/>'],['line','Line','<path d="M3 13L13 3"/>'],['circle','Circle','<circle cx="8" cy="8" r="5.5"/>'],['rect','Rectangle','<rect x="2.5" y="3.5" width="11" height="9"/>'],['tri','Triangle','<path d="M8 2.5L14 13H2z"/>'],
+  ['move','Transform','<rect x="3" y="3" width="10" height="10" stroke-dasharray="2 2"/><rect x="1.5" y="1.5" width="3" height="3" fill="currentColor"/><rect x="11.5" y="1.5" width="3" height="3" fill="currentColor"/><rect x="1.5" y="11.5" width="3" height="3" fill="currentColor"/><rect x="11.5" y="11.5" width="3" height="3" fill="currentColor"/>']];
+const ROTC=`url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Cpath d='M6 15a7 7 0 1 0 2-9' fill='none' stroke='%23fff' stroke-width='4'/%3E%3Cpath d='M6 15a7 7 0 1 0 2-9' fill='none' stroke='%231d2440' stroke-width='1.8'/%3E%3Cpath d='M4 3l5 3-4 4z' fill='%231d2440'/%3E%3C/svg%3E") 12 12, alias`;
+const ALIGN=[['l','Align left','<path d="M2.5 2v12M5 4.5h8v3H5zM5 9.5h5v3H5z"/>'],['c','Align centres horizontally','<path d="M8 2v12M4 4.5h8v3H4zM5.5 9.5h5v3h-5z"/>'],['r','Align right','<path d="M13.5 2v12M3 4.5h8v3H3zM6 9.5h5v3H6z"/>'],
+  ['t','Align top','<path d="M2 2.5h12M4.5 5v8h3V5zM9.5 5v5h3V5z"/>'],['m','Align middles vertically','<path d="M2 8h12M4.5 4v8h3V4zM9.5 5.5v5h3v-5z"/>'],['b','Align bottom','<path d="M2 13.5h12M4.5 3v8h3V3zM9.5 6v5h3V6z"/>'],
+  ['fh','Flip horizontally','<path d="M8 1.5v13" stroke-dasharray="1.5 1.5"/><path d="M6.5 4L2 12h4.5zM9.5 4l4.5 8H9.5z"/>'],['fv','Flip vertically','<path d="M1.5 8h13" stroke-dasharray="1.5 1.5"/><path d="M4 6.5L12 2v4.5zM4 9.5l8 4.5V9.5z"/>']];
+/* Drawing board: strokes are kept as points on a 600 × 600 grid so a saved drawing can be reopened and edited; the picture itself is saved as a transparent PNG.
+   Strokes imported from the rune index share a group id (g) so they select, move and transform as one piece. */
+function openDraw(x,done,src){src=x?.src||src||'drawn';const toIdx=src==='index';
+  const d=$('#dlg'),N=600,G=30,css=getComputedStyle(document.documentElement),tok=(k,f)=>css.getPropertyValue(k).trim()||f,
+    ink=tok('--ink','#1d2440'),gold=tok('--gold','#8e6f33'),dot=tok('--dot','rgba(29,36,64,.14)'),paper=tok('--paper','#dcd9d3');
+  let strokes=JSON.parse(JSON.stringify(x?.strokes||[])),tool='free',w=8,snap=true,smooth=true,live=null,act=null,sel=new Set(),hist=[],redo=[],wAdj=false,alto='canvas';
+  const lib=S.runes.filter(r=>r.src==='index'&&r.strokes?.length&&r!==x).sort((a,b)=>(a.name||'').localeCompare(b.name||''));
+  const ico=v=>`<svg viewBox="0 0 16 16" aria-hidden="true">${v}</svg>`;
+  d.innerHTML=`<div class="dlg"><div class="dlg-head"><h2>${x?'Edit drawing':toIdx?'Draw a rune for the index':'Draw a rune or sigil'}</h2><button class="link" data-a="x">Close</button></div>
+   <div class="board"><div class="pad"><canvas id="cv" width="${N}" height="${N}" tabindex="0" aria-label="Drawing area"></canvas></div>
+    <div class="btools">
+      <div><span class="lab">Tools</span><div class="tgrid" id="b-tool">${TOOLS.map(([v,l,i])=>`<button class="tbtn" data-v="${v}" aria-pressed="${v==='free'}" title="${l}">${ico(i)}${l}</button>`).join('')}</div>
+        <p class="note" id="b-hint">${HINT.free}</p></div>
+      <div><span class="lab">Line weight · <span id="b-wv">8</span></span><input type="range" id="b-wr" min="2" max="30" step="1" value="8" aria-label="Line weight">
+        <p class="note">With Transform, this changes the weight of the selected piece.</p></div>
+      <div><span class="lab">Align and flip</span><div class="tgrid" id="b-al">${ALIGN.map(([k,l,i])=>`${k==='fh'?'<span style="flex-basis:100%;height:0"></span>':''}<button class="tbtn sq" data-k="${k}" title="${l}" aria-label="${l}" disabled>${ico(i)}</button>`).join('')}</div>
+        <div class="row" style="gap:6px;margin-top:8px"><span class="note" style="margin:0 6px 0 0">Align to</span><div class="tgrid" id="b-alto"><button class="tbtn" style="min-width:0;padding:7px 10px" data-v="canvas" aria-pressed="true">Canvas</button><button class="tbtn" style="min-width:0;padding:7px 10px" data-v="sel" aria-pressed="false">Each other</button></div></div>
+        <p class="note">Select with Transform first. Canvas moves everything selected together as one group, keeping its layout. Each other lines the pieces up with the outermost one.</p></div>
+      <label class="check"><input type="checkbox" id="b-smooth" checked> Smooth freehand strokes and join nearby ends</label>
+      <label class="check"><input type="checkbox" id="b-snap" checked> Snap lines and shapes to the dots</label>
+      ${lib.length?`<div><span class="lab">Import from rune index</span><div class="row"><select id="b-imp" style="flex:1 1 150px;width:auto" aria-label="Rune to import"><option value="">Choose a rune…</option>${lib.map(r=>`<option value="${r.id}">${esc(r.name||'Unnamed rune')}</option>`).join('')}</select><select id="b-isz" style="width:auto" aria-label="Import size">${optHTML('0.5',[['0.33','Small'],['0.5','Half size'],['1','Full size']])}</select><button class="btn ghost" id="b-add">Add</button></div></div>`
+        :toIdx?'':'<p class="note">Runes you draw in the rune index can be imported here.</p>'}
+      <div class="row"><button class="btn ghost" id="b-undo" title="Undo (⌘Z or Ctrl+Z)">Undo</button><button class="btn ghost" id="b-redo" title="Redo (⇧⌘Z or Ctrl+Y)">Redo</button><button class="btn ghost" id="b-clear">Clear</button></div>
+      <label><span class="lab">Name</span><input id="b-name" placeholder="${toIdx?'Name this rune':'Name this rune or sigil'}" value="${esc(x?.name||'')}"></label>
+      <label><span class="lab">Meaning and uses</span><textarea id="b-uses" placeholder="What it stands for and when you use it">${esc(x?.uses||'')}</textarea></label>
+      <div class="row"><button class="btn" id="b-save">${x?'Save changes':toIdx?'Save to rune index':'Save to collection'}</button><span class="muted" id="b-s" style="font-size:15px;font-style:italic"></span>${x?'<button class="link warn" id="b-del" style="margin-left:auto">Delete</button>':''}</div>
+    </div></div></div>`;
+  const cv=$('#cv'),ctx=cv.getContext('2d');
+  const bboxOf=list=>{let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;list.forEach(s=>s.p.forEach(([a,b])=>{if(a<x0)x0=a;if(a>x1)x1=a;if(b<y0)y0=b;if(b>y1)y1=b}));return {x0,y0,x1,y1}};
+  const handles=b=>{const mx=(b.x0+b.x1)/2,my=(b.y0+b.y1)/2;return [['nw',b.x0,b.y0],['n',mx,b.y0],['ne',b.x1,b.y0],['e',b.x1,my],['se',b.x1,b.y1],['s',mx,b.y1],['sw',b.x0,b.y1],['w',b.x0,my]]};
+  const paint=clean=>{ctx.clearRect(0,0,N,N);
+    if(!clean){ctx.fillStyle=dot;for(let gx=G;gx<N;gx+=G)for(let gy=G;gy<N;gy+=G){ctx.beginPath();ctx.arc(gx,gy,1.6,0,7);ctx.fill()}}
+    ctx.lineCap=ctx.lineJoin='round';
+    for(const s of live?[...strokes,live]:strokes){const q=s.p;ctx.strokeStyle=ctx.fillStyle=!clean&&sel.has(s)?gold:ink;ctx.lineWidth=s.w;ctx.beginPath();
+      if(q.length===1){ctx.arc(q[0][0],q[0][1],s.w/2,0,7);ctx.fill();continue}
+      if(s.k==='poly'){ctx.moveTo(q[0][0],q[0][1]);q.slice(1).forEach(([px,py])=>ctx.lineTo(px,py));const z=q[q.length-1];if(z[0]===q[0][0]&&z[1]===q[0][1])ctx.closePath();ctx.stroke();continue}
+      ctx.moveTo(q[0][0],q[0][1]);for(let i=1;i<q.length-1;i++)ctx.quadraticCurveTo(q[i][0],q[i][1],(q[i][0]+q[i+1][0])/2,(q[i][1]+q[i+1][1])/2);
+      ctx.lineTo(q[q.length-1][0],q[q.length-1][1]);ctx.stroke()}
+    if(!clean&&sel.size){const b=bboxOf([...sel]);ctx.save();ctx.lineWidth=1.5;ctx.strokeStyle=gold;ctx.setLineDash([6,5]);ctx.strokeRect(b.x0,b.y0,b.x1-b.x0,b.y1-b.y0);ctx.setLineDash([]);
+      handles(b).forEach(([,hx,hy])=>{ctx.fillStyle=paper;ctx.fillRect(hx-6,hy-6,12,12);ctx.strokeRect(hx-6,hy-6,12,12)});ctx.restore()}
+    if(!clean&&act&&act.mode==='marq'){const [a,b]=[act.a,act.b];ctx.save();ctx.setLineDash([4,4]);ctx.lineWidth=1;ctx.strokeStyle=gold;ctx.fillStyle='rgba(142,111,51,.08)';
+      ctx.fillRect(Math.min(a[0],b[0]),Math.min(a[1],b[1]),Math.abs(b[0]-a[0]),Math.abs(b[1]-a[1]));ctx.strokeRect(Math.min(a[0],b[0]),Math.min(a[1],b[1]),Math.abs(b[0]-a[0]),Math.abs(b[1]-a[1]));ctx.restore()}
+    if(!clean&&act&&act.mode==='rot'){const b=bboxOf([...sel]);ctx.save();ctx.font='600 17px Georgia, serif';ctx.fillStyle=gold;ctx.textAlign='center';ctx.fillText(Math.round(act.deg)+'°',(b.x0+b.x1)/2,Math.max(20,b.y0-16));ctx.restore()}};
+  const raw=e=>{const r=cv.getBoundingClientRect();return [Math.round((e.clientX-r.left)*N/r.width),Math.round((e.clientY-r.top)*N/r.height)]};
+  const pos=e=>{const q=raw(e);return tool!=='free'&&snap?q.map(v=>Math.round(v/G)*G):q};
+  /* shapes behave like Photoshop's: drag a box, Shift constrains, Alt draws from the centre */
+  const shape=(a,b,eq,ctr)=>{let [x1,y1]=a,[x2,y2]=b;
+    if(tool==='line'){if(eq){const dx=x2-x1,dy=y2-y1,an=Math.round(Math.atan2(dy,dx)/(Math.PI/4))*(Math.PI/4),r=Math.hypot(dx,dy);x2=Math.round(x1+r*Math.cos(an));y2=Math.round(y1+r*Math.sin(an))}return [[x1,y1],[x2,y2]]}
+    let wd=x2-x1,ht=y2-y1;
+    if(eq){if(tool==='tri'){const sd=Math.max(Math.abs(wd),Math.abs(ht)/.866);wd=Math.sign(wd||1)*sd;ht=Math.sign(ht||1)*sd*.866}else{const m=Math.max(Math.abs(wd),Math.abs(ht));wd=Math.sign(wd||1)*m;ht=Math.sign(ht||1)*m}}
+    if(ctr){x1-=wd;y1-=ht;wd*=2;ht*=2}x2=x1+wd;y2=y1+ht;const R=v=>Math.round(v);
+    if(tool==='circle'){const cx=(x1+x2)/2,cy=(y1+y2)/2,rx=Math.abs(wd)/2,ry=Math.abs(ht)/2;return Array.from({length:73},(_,i)=>[R(cx+rx*Math.cos(i/36*Math.PI)),R(cy+ry*Math.sin(i/36*Math.PI))])}
+    if(tool==='rect')return [[x1,y1],[x2,y1],[x2,y2],[x1,y2],[x1,y1]].map(q=>q.map(R));
+    const mx=(x1+x2)/2;return [[mx,y1],[x2,y2],[x1,y2],[mx,y1]].map(q=>q.map(R))};
+  /* geometry for picking, smoothing and joining */
+  const segD=(p,a,b)=>{const dx=b[0]-a[0],dy=b[1]-a[1],l=dx*dx+dy*dy,t=l?Math.max(0,Math.min(1,((p[0]-a[0])*dx+(p[1]-a[1])*dy)/l)):0,q=[a[0]+t*dx,a[1]+t*dy];return [Math.hypot(p[0]-q[0],p[1]-q[1]),q]};
+  const near=(p,s)=>{const q=s.p;if(q.length===1)return [Math.hypot(p[0]-q[0][0],p[1]-q[0][1]),q[0]];let best=[1e9,null];for(let i=1;i<q.length;i++){const r=segD(p,q[i-1],q[i]);if(r[0]<best[0])best=r}return best};
+  const rdp=(pts,eps)=>{if(pts.length<3)return pts;let k=0,dm=0;for(let i=1;i<pts.length-1;i++){const dd=segD(pts[i],pts[0],pts[pts.length-1])[0];if(dd>dm){dm=dd;k=i}}
+    return dm>eps?[...rdp(pts.slice(0,k+1),eps).slice(0,-1),...rdp(pts.slice(k),eps)]:[pts[0],pts[pts.length-1]]};
+  const avg=pts=>pts.map((p,i)=>{if(!i||i===pts.length-1)return p;let sx=0,sy=0,n=0;for(let j=Math.max(0,i-3);j<=Math.min(pts.length-1,i+3);j++){sx+=pts[j][0];sy+=pts[j][1];n++}return [Math.round(sx/n),Math.round(sy/n)]});
+  const tidy=s=>{const p=s.p,a=p[0],z=p[p.length-1],chord=Math.hypot(z[0]-a[0],z[1]-a[1]);let dev=0;for(const q of p)dev=Math.max(dev,segD(q,a,z)[0]);
+    s.p=chord>20&&dev<Math.max(6,chord*.06)?[a,z]:rdp(avg(avg(p)),2.5)};
+  const join=s=>{const end=p=>{let best=null,bd=18;for(const o of strokes)for(const e of [o.p[0],o.p[o.p.length-1]]){const dd=Math.hypot(p[0]-e[0],p[1]-e[1]);if(dd<bd){bd=dd;best=e}}
+      if(!best){bd=12;for(const o of strokes){const [dd,q]=near(p,o);if(q&&dd<bd){bd=dd;best=q}}}return best?[Math.round(best[0]),Math.round(best[1])]:p};
+    const p=s.p,L=p.length-1;p[0]=end(p[0]);if(L>1&&Math.hypot(p[L][0]-p[0][0],p[L][1]-p[0][1])<18)p[L]=[p[0][0],p[0][1]];else if(L)p[L]=end(p[L])};
+  /* selection */
+  const selChanged=()=>{$$('#b-al button').forEach(b=>b.disabled=!sel.size);if(sel.size){const v=[...sel][0].w;$('#b-wr').value=v;$('#b-wv').textContent=v}else{$('#b-wr').value=w;$('#b-wv').textContent=w}};
+  /* where the pointer is relative to the selection: a handle name, 'rot' just outside a corner, 'inside', or null */
+  const zoneAt=q=>{if(!sel.size)return null;const b=bboxOf([...sel]),h=handles(b).find(([,hx,hy])=>Math.abs(q[0]-hx)<=14&&Math.abs(q[1]-hy)<=14);if(h)return h[0];
+    const out=q[0]<b.x0-4||q[0]>b.x1+4||q[1]<b.y0-4||q[1]>b.y1+4;
+    if(out&&[[b.x0,b.y0],[b.x1,b.y0],[b.x1,b.y1],[b.x0,b.y1]].some(([hx,hy])=>Math.hypot(q[0]-hx,q[1]-hy)<=42))return 'rot';
+    return q[0]>=b.x0-8&&q[0]<=b.x1+8&&q[1]>=b.y0-8&&q[1]<=b.y1+8?'inside':null};
+  const unitOf=s=>s.g?strokes.filter(t=>t.g===s.g):[s];
+  const shift=(list,dx,dy)=>list.forEach(s=>s.p=s.p.map(([a,b])=>[a+dx,b+dy]));
+  /* history: snapshots, so moves, transforms, imports and clears can be undone too */
+  const remember=()=>{hist.push(JSON.stringify(strokes));if(hist.length>150)hist.shift();redo=[]};
+  const restore=v=>{strokes=JSON.parse(v);sel=new Set();selChanged();paint()};
+  const undo=()=>{if(!hist.length)return;redo.push(JSON.stringify(strokes));restore(hist.pop())};
+  const again=()=>{if(!redo.length)return;hist.push(JSON.stringify(strokes));restore(redo.pop())};
+  cv.onpointerdown=e=>{e.preventDefault();cv.focus({preventScroll:true});try{cv.setPointerCapture(e.pointerId)}catch{}
+    if(tool==='move'){const q=raw(e);
+      if(sel.size){const z=zoneAt(q),b=bboxOf([...sel]),orig=()=>new Map([...sel].map(s=>[s,s.p.map(p=>[...p])]));
+        if(z==='rot'){remember();const c=[(b.x0+b.x1)/2,(b.y0+b.y1)/2];act={mode:'rot',c,a0:Math.atan2(q[1]-c[1],q[0]-c[0]),orig:orig(),deg:0};return}
+        if(z&&z!=='inside'){remember();act={mode:'scale',h:z,b0:b,orig:orig()};return}
+        if(z==='inside'&&!e.shiftKey){remember();act={mode:'move',last:q};return}}
+      let hit=null,bd=1e9;for(const s of strokes){const dd=near(q,s)[0];if(dd<=16+s.w/2&&dd<bd){bd=dd;hit=s}}
+      if(!hit){if(!e.shiftKey)sel=new Set();act={mode:'marq',a:q,b:q};selChanged();paint();return}
+      const u=unitOf(hit);if(e.shiftKey){const on=sel.has(hit);u.forEach(s=>on?sel.delete(s):sel.add(s))}else if(!sel.has(hit))sel=new Set(u);
+      selChanged();paint();if(sel.has(hit)){remember();act={mode:'move',last:q}}return}
+    const q=pos(e);live=tool==='free'?{w,p:[q]}:tool==='line'?{w,a:q,p:[q,q]}:{w,k:'poly',a:q,p:[q]};paint()};
+  cv.onpointermove=e=>{if(act){const q=raw(e);
+      if(act.mode==='marq'){act.b=q;paint();return}
+      if(act.mode==='rot'){let deg=(Math.atan2(q[1]-act.c[1],q[0]-act.c[0])-act.a0)*180/Math.PI;deg=((deg%360)+540)%360-180;
+        const n45=Math.round(deg/45)*45;if(e.shiftKey||Math.abs(deg-n45)<6)deg=n45;act.deg=deg;
+        const r=deg*Math.PI/180,cs=Math.cos(r),sn=Math.sin(r),[cx,cy]=act.c;
+        act.orig.forEach((pts,s)=>s.p=pts.map(([a,b])=>[Math.round(cx+(a-cx)*cs-(b-cy)*sn),Math.round(cy+(a-cx)*sn+(b-cy)*cs)]));act.moved=true;paint();return}
+      if(act.mode==='move'){const dx=q[0]-act.last[0],dy=q[1]-act.last[1];if(!dx&&!dy)return;shift([...sel],dx,dy);act.last=q;act.moved=true}
+      else{const {b0,h}=act,ax=h.includes('w')?b0.x1:h.includes('e')?b0.x0:null,ay=h.includes('n')?b0.y1:h.includes('s')?b0.y0:null,
+          cx=h.includes('w')?b0.x0:b0.x1,cy=h.includes('n')?b0.y0:b0.y1;
+        let kx=ax===null||cx===ax?1:(q[0]-ax)/(cx-ax),ky=ay===null||cy===ay?1:(q[1]-ay)/(cy-ay);
+        if(e.shiftKey&&ax!==null&&ay!==null){const k=Math.max(Math.abs(kx),Math.abs(ky));kx=Math.sign(kx||1)*k;ky=Math.sign(ky||1)*k}
+        act.orig.forEach((pts,s)=>s.p=pts.map(([a,b])=>[Math.round(ax===null?a:ax+(a-ax)*kx),Math.round(ay===null?b:ay+(b-ay)*ky)]));act.moved=true}
+      paint();return}
+    if(!live){if(tool==='move'){const z=zoneAt(raw(e));cv.style.cursor=z==='rot'?ROTC:z==='inside'?'move':!z?'default':/^(nw|se)$/.test(z)?'nwse-resize':/^(ne|sw)$/.test(z)?'nesw-resize':/^[ns]$/.test(z)?'ns-resize':'ew-resize'}return}
+    const q=pos(e);if(live.a)live.p=shape(live.a,q,e.shiftKey,e.altKey);else live.p.push(q);paint()};
+  cv.onpointerup=cv.onpointercancel=()=>{if(act&&act.mode==='marq'){const [a,b]=[act.a,act.b],m={x0:Math.min(a[0],b[0]),y0:Math.min(a[1],b[1]),x1:Math.max(a[0],b[0]),y1:Math.max(a[1],b[1])};act=null;
+      if(m.x1-m.x0>3||m.y1-m.y0>3)strokes.forEach(s=>{const bb=bboxOf([s]);if(bb.x0<=m.x1&&bb.x1>=m.x0&&bb.y0<=m.y1&&bb.y1>=m.y0)unitOf(s).forEach(t=>sel.add(t))});selChanged();paint();return}
+    if(act){if(!act.moved)hist.pop();act=null;paint();return}
+    if(!live)return;const s=live;live=null;delete s.a;
+    if(!(s.k&&s.p.length<2)){remember();if(smooth&&tool==='free'&&s.p.length>2)tidy(s);if(smooth&&!s.k)join(s);strokes.push(s)}paint();$('#b-s').textContent=''};
+  d.onkeydown=e=>{if(e.target.matches('input,textarea,select'))return;const k=e.key.toLowerCase(),mod=e.metaKey||e.ctrlKey;
+    if(mod&&k==='z'){e.preventDefault();e.shiftKey?again():undo();return}
+    if(mod&&k==='y'){e.preventDefault();again();return}
+    if(mod&&k==='a'&&tool==='move'){e.preventDefault();sel=new Set(strokes);selChanged();paint();return}
+    if(mod&&k==='c'&&sel.size){e.preventDefault();runeClip={s:JSON.stringify([...sel]),n:0};$('#b-s').textContent='Copied. Press ⌘V or Ctrl+V to paste.';return}
+    if(mod&&k==='v'&&runeClip){e.preventDefault();const o=20*++runeClip.n,gm={},ps=JSON.parse(runeClip.s).map(s=>({...s,g:s.g?(gm[s.g]||=uid()):undefined,p:s.p.map(([a,b])=>[a+o,b+o])}));
+      remember();strokes.push(...ps);if(tool!=='move')$('#b-tool [data-v=move]').click();sel=new Set(ps);selChanged();$('#b-s').textContent='';paint();return}
+    if(!sel.size)return;
+    if(k==='delete'||k==='backspace'){e.preventDefault();remember();strokes=strokes.filter(s=>!sel.has(s));sel=new Set();selChanged();paint();return}
+    const ar={arrowleft:[-1,0],arrowright:[1,0],arrowup:[0,-1],arrowdown:[0,1]}[k];if(ar){e.preventDefault();const m=e.shiftKey?10:1;remember();shift([...sel],ar[0]*m,ar[1]*m);paint()}};
+  d.onclose=()=>{d.onkeydown=null;d.onpointerdown=null;d.onclose=null};
+  $('#b-tool').onclick=e=>{const b=e.target.closest('button');if(!b)return;$$('#b-tool button').forEach(i=>i.setAttribute('aria-pressed',String(i===b)));tool=b.dataset.v;$('#b-hint').textContent=HINT[tool];
+    if(tool!=='move'){sel=new Set();selChanged()}cv.style.cursor=tool==='move'?'default':'';paint()};
+  $('#b-wr').oninput=e=>{const v=+e.target.value;$('#b-wv').textContent=v;if(sel.size){if(!wAdj){remember();wAdj=true}sel.forEach(s=>s.w=v);paint()}else w=v};
+  $('#b-wr').onchange=()=>{wAdj=false};
+  $('#b-al').onclick=e=>{const b=e.target.closest('button');if(!b||!sel.size)return;const k=b.dataset.k,units=new Map();
+    if(k==='fh'||k==='fv'){const bb=bboxOf([...sel]);remember();sel.forEach(s=>s.p=s.p.map(([a,c])=>k==='fh'?[bb.x0+bb.x1-a,c]:[a,bb.y0+bb.y1-c]));$('#b-s').textContent='';paint();return}
+    sel.forEach(s=>{const key=alto==='canvas'?'all':s.g||s;units.has(key)||units.set(key,[]);units.get(key).push(s)});
+    const toSel=alto==='sel'&&units.size>1,T=toSel?bboxOf([...sel]):{x0:G,y0:G,x1:N-G,y1:N-G};remember();let moved=false;
+    units.forEach(list=>{const bb=bboxOf(list);let dx=0,dy=0;
+      if(k==='l')dx=T.x0-bb.x0;if(k==='r')dx=T.x1-bb.x1;if(k==='c')dx=(T.x0+T.x1-bb.x0-bb.x1)/2;
+      if(k==='t')dy=T.y0-bb.y0;if(k==='b')dy=T.y1-bb.y1;if(k==='m')dy=(T.y0+T.y1-bb.y0-bb.y1)/2;
+      dx=Math.round(dx);dy=Math.round(dy);if(dx||dy)moved=true;shift(list,dx,dy)});
+    if(!moved)hist.pop();$('#b-s').textContent=moved?'':toSel?'These pieces are already lined up with each other on that side.':'Already aligned to the canvas.';paint()};
+  $('#b-alto').onclick=e=>{const b=e.target.closest('button');if(!b)return;alto=b.dataset.v;$$('#b-alto button').forEach(i=>i.setAttribute('aria-pressed',String(i===b)))};
+  $('#b-snap').onchange=e=>snap=e.target.checked;$('#b-smooth').onchange=e=>smooth=e.target.checked;
+  $('#b-undo').onclick=undo;$('#b-redo').onclick=again;
+  $('#b-clear').onclick=()=>{if(!strokes.length)return;remember();restore('[]')};
+  if(lib.length)$('#b-add').onclick=()=>{const r=lib.find(i=>i.id===$('#b-imp').value);if(!r){$('#b-s').textContent='Choose a rune to import.';return}
+    const k=+$('#b-isz').value,g=uid(),pts=r.strokes.flatMap(t=>t.p),xs=pts.map(q=>q[0]),ys=pts.map(q=>q[1]),cx=(Math.min(...xs)+Math.max(...xs))/2,cy=(Math.min(...ys)+Math.max(...ys))/2;
+    remember();r.strokes.forEach(t=>strokes.push({...t,g,p:t.p.map(([a,b])=>[Math.round(N/2+(a-cx)*k),Math.round(N/2+(b-cy)*k)])}));
+    $('#b-s').textContent='';$('#b-tool [data-v=move]').click();sel=new Set(strokes.filter(t=>t.g===g));selChanged();paint()};
+  const init=JSON.stringify([strokes,x?.name||'',x?.uses||'']),changed=()=>JSON.stringify([strokes,$('#b-name').value,$('#b-uses').value])!==init;
+  const save=async()=>{const st=$('#b-s');if(!strokes.length){st.textContent='Draw something first.';return}
+    if(!files.ok){st.textContent='Files cannot be stored in this browser view.';return}
+    paint(true);const blob=await new Promise(r=>cv.toBlob(r,'image/png'));paint();
+    const it=x||{id:uid(),src,created:Date.now()},fid=(it.files||[])[0]?.id||uid(),name=$('#b-name').value.trim();
+    try{await files.write(fid,blob)}catch{st.textContent='This browser could not save the drawing.';return}
+    Object.assign(it,{name,uses:$('#b-uses').value,strokes,files:[{id:fid,name:(name||(toIdx?'rune':'sigil'))+'.png',type:'image/png',size:blob.size}],updated:Date.now()});
+    await idb.put('runes',it);if(!x)S.runes.push(it);d.close();done();toast(x?'Drawing updated':toIdx?'Saved to the rune index':'Saved to your collection')};
+  $('#b-save').onclick=save;
+  let downOut=false;
+  d.onpointerdown=e=>{const r=d.getBoundingClientRect();downOut=e.target===d&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)};
+  if(x)$('#b-del').onclick=async e=>{const b=e.target;if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Confirm delete';return}ruDirty.delete(x);await delItem('runes',x.id);d.close();done();toast('Deleted')};
+  d.onclick=e=>{if(e.target.dataset.a==='x')d.close();
+    if(e.target===d&&downOut){downOut=false;if(!changed()||(!x&&!strokes.length))d.close();else save()}};
+  paint();d.showModal()}
+
+/* ================= export / import ================= */
+const allFiles=()=>[...S.spells,...S.records,...S.oracles,...S.runes].flatMap(x=>x.files||[]);
+function renderData(){$('#main').onclick=null;
+  $('#main').innerHTML=`${opfsNote()}<div class="list-head"><h1>Export / Import</h1></div>
+   <div class="data">
+    <section><h2>Export a backup</h2>
+      <p>Everything here is stored in this browser, on this device. A backup file holds every entry, record, photo and document, so you can restore it or move it to another device.</p>
+      <p class="stat muted">${plural(S.spells.length,'grimoire entry').replace('entrys','entries')} · ${plural(S.records.length,'record')} · ${plural(S.oracles.length,'fortune-telling entry').replace('entrys','entries')} · ${plural(S.index.length,'index ingredient')} · ${plural(S.runes.length,'rune')} · ${plural(S.reminders.length,'reminder')} · ${plural(allFiles().length,'attachment')}</p>
+      <button class="btn" id="ex">Export backup</button><p class="muted" id="ex-s"></p><p class="muted stat" id="usage"></p></section>
+    <section><h2>Import a backup</h2>
+      <p>Choose a backup file made on this page. Entries already here are updated to match the file, and everything else in it is added.</p>
+      <label class="btn ghost file">Choose backup file<input type="file" id="im" accept="application/json,.json"></label><p class="muted" id="im-s"></p></section>
+   </div>`;
+  $('#ex').onclick=exportAll;$('#im').onchange=e=>{e.target.files[0]&&importAll(e.target.files[0])};
+  navigator.storage?.estimate?.().then(e=>{$('#usage')&&($('#usage').textContent=`Browser storage in use: ${(e.usage/1048576).toFixed(1)} MB`)}).catch(()=>{})}
+const toDataURL=b=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=()=>rej(r.error);r.readAsDataURL(b)});
+function dataURLtoBlob(du){const [h,b]=du.split(',');const bin=atob(b),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return new Blob([u],{type:(h.match(/data:([^;]+)/)||[])[1]||'application/octet-stream'})}
+async function exportAll(){flushSave();const s=$('#ex-s');s.textContent='Preparing…';
+  const parts=['{"app":"magick-grimoire","version":1,"exported":',JSON.stringify(new Date().toISOString()),...STORES.flatMap(k=>[`,"${k}":`,JSON.stringify(S[k])]),',"remind":',JSON.stringify(remindCfg()),',"files":{'];
+  let first=true;for(const f of allFiles()){try{const du=await toDataURL(await files.read(f.id));parts.push((first?'':',')+JSON.stringify(f.id)+':'+JSON.stringify(du));first=false}catch{}}
+  parts.push('}}');const r=await saveBlob(`magick-grimoire-${todayISO()}.json`,new Blob(parts,{type:'application/json'}));
+  s.textContent=r==='saved'?'Backup saved.':r==='cancelled'?'Export cancelled.':'The backup could not be saved from this view.'}
+async function importAll(file){const s=$('#im-s');s.textContent='Reading file…';
+  try{const d=JSON.parse(await file.text());if(d.app!=='magick-grimoire')throw new Error('That file is not a Werk Your Magick backup.');
+    let n=0;if(files.ok)for(const [id,du] of Object.entries(d.files||{})){await files.write(id,dataURLtoBlob(du));n++}
+    for(const k of STORES)for(const x of d[k]||[])await idb.put(k,x);
+    if(d.remind)await setSetting('remind',{...d.remind,dismissed:''});
+    await loadAll();renderData();drawRemind();$('#im-s').textContent=`Imported ${plural((d.spells||[]).length,'grimoire entry').replace('entrys','entries')}, ${plural((d.records||[]).length,'record')}, ${plural((d.oracles||[]).length,'fortune-telling entry').replace('entrys','entries')} and ${plural(n,'attachment')}.`}
+  catch(e){s.textContent=(e.message&&e.message.startsWith('That file'))?e.message:'That file could not be read as a backup.'}}
+
+/* ================= first-run examples ================= */
+const EXAMPLES=[
+  {title:'Full moon water',type:'Recipe',cats:['Cleansing','Charging'],phase:'full',intention:'Charge water under the full moon for cleansing, anointing and offerings through the month.',materials:'Clean glass jar with a lid\nSpring or filtered water\nClear quartz, set beside the jar',steps:'1. Fill the jar at dusk and say what the water is for.\n2. Set it where moonlight reaches it. A windowsill is enough.\n3. Collect it before sunrise, label it with the date and store it somewhere dark.',words:'By the full and shining moon, this water is blessed.',notes:'Use within one lunar cycle. Keep a separate jar for anything you plan to drink.'},
+  {title:'Salt and smoke room cleansing',type:'Ritual',cats:['Cleansing','Protection'],phase:'waning',intention:'Clear stale or heavy energy from a room and seal it afterwards.',materials:'Sea salt\nIncense or a herb bundle\nA bowl of water\nA white candle',steps:'1. Open a window and light the candle.\n2. Walk the room anticlockwise with the smoke, corners first.\n3. Sprinkle salt water along thresholds and windowsills.\n4. Close the window, walk once clockwise and state that the room is sealed.',words:'What does not belong here, leave by the way you came.',notes:'Strongest in the waning half of the month. Sweep up loose salt the next morning.'},
+  {title:'New moon intention candle',type:'Spell',cats:['Manifestation'],phase:'new',intention:'Set one clear intention for the coming lunar cycle.',materials:'One white or green candle\nPaper and pen\nA fireproof dish',steps:'1. Write the intention in the present tense, in one sentence.\n2. Read it aloud three times and light the candle.\n3. Fold the paper towards you and leave it under the dish until the full moon.\n4. At the full moon, write what has moved in Records.',words:'As this moon grows, so grows what I begin tonight.',notes:'One intention per cycle. Never leave the candle unattended.'}
+];
+async function seed(){if(settings.seeded||S.spells.length)return;
+  for(const e of EXAMPLES){const x={id:uid(),...BLANK.spells(),...e,example:true,created:Date.now(),updated:Date.now()};await idb.put('spells',x);S.spells.push(x)}
+  await setSetting('seeded',{value:true})}
+
+/* ================= boot ================= */
+(async()=>{try{await idb.open();await files.init();await loadAll();await seed()}catch(e){$('#main').innerHTML=`<div class="notice">The grimoire's browser storage is unavailable here (private window or blocked site data). Open it in a regular browser window.</div>`;return}
+  go('today')})();
+</script>
+</body>
+</html>
